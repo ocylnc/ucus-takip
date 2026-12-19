@@ -14,10 +14,14 @@ import hashlib
 import json
 import os
 import sys
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote_plus
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:  # pragma: no cover
+    ZoneInfo = None  # type: ignore[assignment]
 
 import requests
 import yaml
@@ -144,8 +148,18 @@ def load_history(history_path: Path) -> dict[str, Any]:
     return data
 
 
+def _now_tr() -> datetime:
+    """Türkiye saatini (Europe/Istanbul, UTC+3) döndürür."""
+    if ZoneInfo is not None:
+        try:
+            return datetime.now(ZoneInfo("Europe/Istanbul"))
+        except Exception:  # pragma: no cover
+            pass
+    return datetime.now(timezone(timedelta(hours=3)))
+
+
 def save_history(history_path: Path, history: dict[str, Any]) -> None:
-    history["last_updated"] = datetime.now().astimezone().isoformat(timespec="seconds")
+    history["last_updated"] = _now_tr().isoformat(timespec="seconds")
     with history_path.open("w", encoding="utf-8") as f:
         json.dump(history, f, ensure_ascii=False, indent=2)
         f.write("\n")
@@ -442,8 +456,9 @@ def run_tracker(
     dry_run: bool,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Tüm rota ve kampanya taramasını yürütür ve rapor verisiyle yeni history'yi döndürür."""
-    today = date.today()
-    run_timestamp = datetime.now().strftime("%d.%m.%Y %H:%M")
+    now_tr = _now_tr()
+    today = now_tr.date()
+    run_timestamp = now_tr.strftime("%d.%m.%Y %H:%M") + " TRT"
     run_date_display = today.strftime("%d.%m.%Y")
 
     origin = str(config.get("origin", "SAW")).upper()
@@ -563,6 +578,54 @@ def run_tracker(
                                 route_error = err
                         else:
                             raw_entries.extend(chunk_prices)
+
+                    # 6 aylık tek sorgu boş dönerse kota elverdikçe otomatik 3'er aylık 2 parça dene
+                    is_empty_calendar_err = bool(route_error) and (
+                        "hasn't returned any results" in route_error.lower()
+                        or "bulunamadı" in route_error.lower()
+                    )
+                    if (
+                        not raw_entries
+                        and len(chunks) == 1
+                        and chunk_months > 3
+                        and route_status == "error"
+                        and is_empty_calendar_err
+                        and searches_used < max_searches
+                    ):
+                        initial_err_msg = f"{code} ({chunks[0][0]}→{chunks[0][1]}): {route_error}"
+                        fallback_chunks = build_date_chunks(range_start, range_end, 3)
+                        fb_errors: list[str] = []
+                        for fb_start, fb_end in fallback_chunks:
+                            if searches_used >= max_searches:
+                                quota_limit_hit = True
+                                fb_errors.append(
+                                    f"{code}: Kota limiti ({max_searches}) nedeniyle 3 aylık yedek parça ({fb_start}→{fb_end}) atlandı."
+                                )
+                                break
+                            searches_used += 1
+                            fb_prices, fb_err = _fetch_serpapi_calendar(
+                                origin=origin,
+                                dest=code,
+                                chunk_start=fb_start,
+                                chunk_end=fb_end,
+                                round_trip_days=round_trip_days,
+                                config=config,
+                                api_key=api_key,
+                            )
+                            if fb_err:
+                                fb_errors.append(f"{code} ({fb_start}→{fb_end}): {fb_err}")
+                            else:
+                                raw_entries.extend(fb_prices)
+
+                        if raw_entries:
+                            route_status = "ok"
+                            route_error = None
+                            if initial_err_msg in errors:
+                                errors.remove(initial_err_msg)
+                            errors.extend(fb_errors)
+                        elif fb_errors:
+                            errors.extend(fb_errors)
+                            route_error = fb_errors[-1]
 
             options: list[dict[str, Any]] = []
             period_results: list[dict[str, Any]] = []
@@ -765,7 +828,7 @@ def main() -> int:
 
     should_send, reason = should_send_email(
         config=config,
-        run_weekday=date.today().weekday(),
+        run_weekday=_now_tr().weekday(),
         has_deals=bool(report_data["deals"]),
         has_new_campaigns=report_data["new_campaign_count"] > 0,
     )

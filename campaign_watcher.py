@@ -61,6 +61,126 @@ CAMPAIGN_KEYWORDS = (
 )
 
 
+AIRLINE_TITLE_ALIASES: dict[str, tuple[str, ...]] = {
+    "THY": ("thy", "türk hava yolları", "turk hava yollari", "turkish airlines"),
+    "Pegasus": ("pegasus", "flypgs", "bolbol"),
+    "AJet": ("ajet", "anadolujet"),
+}
+
+EXCLUDE_TITLE_KEYWORDS = (
+    "maraton",
+    "sponsor",
+    "partner",
+    "iş fırsatı",
+    "is firsati",
+    "yarı zamanlı",
+    "yari zamanli",
+    "kariyer",
+    "personel",
+    "staj",
+    "grev",
+    "kaza",
+    "rötar",
+    "rotar",
+    "engelli uçak bileti nasıl",
+    "biletlerini ucuzlatacak proje",
+)
+
+PROMO_TITLE_KEYWORDS = (
+    "kampanya",
+    "indirim",
+    "ucuz",
+    "fırsat",
+    "firsat",
+    "euro",
+    "eur",
+    "dolar",
+    "usd",
+    "tl",
+    "lira",
+    "koltuk",
+    "promosyon",
+    "bilet",
+    "%",
+    "yüzde",
+)
+
+DEDUP_STOPWORDS = {
+    "ve", "ile", "için", "icin", "bir", "bu", "da", "de", "mi", "mu", "ne",
+    "en", "çok", "cok", "yurt", "dışı", "disi", "içi", "ici", "uçuş", "ucus",
+    "uçuşlar", "ucuslar", "uçuşlarda", "ucuslarda", "uçak", "ucak", "bileti",
+    "bilet", "biletler", "biletleri", "kampanya", "kampanyası", "kampanyasi",
+    "indirim", "indirimli", "fırsat", "firsat", "fırsatı", "firsati", "işte",
+    "iste", "son", "gün", "gun", "başladı", "basladi", "nasıl", "nasil",
+    "nereden", "alınır", "alinir", "hangi", "tarihleri", "şartları", "sartlari",
+    "nedir", "neler", "thy", "pegasus", "ajet", "türk", "turk", "hava", "yolları",
+    "yollari", "tan", "ten", "dan", "den",
+}
+
+
+def _tr_lower(text: str) -> str:
+    return text.replace("İ", "i").replace("I", "ı").lower()
+
+
+def _strip_rss_source_suffix(title: str) -> str:
+    return re.sub(r"\s+[-–|]\s+[^-–|]{2,45}$", "", title).strip()
+
+
+def _is_relevant_campaign_title(airline: str, title: str) -> bool:
+    """Başlığın ilgili havayoluna ait gerçek bir bilet kampanyası olup olmadığını kontrol eder."""
+    clean = _tr_lower(_strip_rss_source_suffix(title))
+    if not clean:
+        return False
+
+    aliases = AIRLINE_TITLE_ALIASES.get(airline, (_tr_lower(airline),))
+    if not any(alias in clean for alias in aliases):
+        return False
+
+    if any(bad in clean for bad in EXCLUDE_TITLE_KEYWORDS):
+        return False
+
+    if not any(kw in clean for kw in PROMO_TITLE_KEYWORDS):
+        return False
+
+    return True
+
+
+def _extract_story_tokens(title: str) -> tuple[set[str], set[str]]:
+    clean = _tr_lower(_strip_rss_source_suffix(title))
+    # Para birimi ve ek normalizasyonu (ör. "11 euroluk" == "11 euro", "600 liraya" == "600 tl")
+    clean = re.sub(r"\beuro\w*\b|\beur\b|€", " eur ", clean)
+    clean = re.sub(r"\blira\w*\b|\btl\b|₺", " try ", clean)
+    clean = re.sub(r"\bdolar\w*\b|\busd\b|\$", " usd ", clean)
+    num_tokens = set(re.findall(r"\b\d{1,5}\b", clean))
+    word_tokens = {
+        tok
+        for tok in re.findall(r"[a-zçğıöşü]{3,}", clean)
+        if tok not in DEDUP_STOPWORDS
+    }
+    return word_tokens | num_tokens, num_tokens
+
+
+def _is_duplicate_story(existing_titles: list[str], candidate_title: str) -> bool:
+    """Farklı gazetelerin aynı kampanyayı tekrar haberleştirmesini yakalar."""
+    cand_tokens, cand_nums = _extract_story_tokens(candidate_title)
+    if not cand_tokens:
+        return False
+
+    for prev_title in existing_titles:
+        prev_tokens, prev_nums = _extract_story_tokens(prev_title)
+        if not prev_tokens:
+            continue
+        inter = cand_tokens & prev_tokens
+        union = cand_tokens | prev_tokens
+        jaccard = (len(inter) / len(union)) if union else 0.0
+        if jaccard >= 0.40:
+            return True
+        shared_nums = cand_nums & prev_nums
+        if shared_nums and len(inter) >= 2:
+            return True
+    return False
+
+
 def _normalize_url(url: str) -> str:
     """Tekrar kontrolü için URL'deki gereksiz izleme parametrelerini temizler."""
     if not url:
@@ -163,7 +283,7 @@ def _fetch_google_news_rss(
     query: str,
     lookback_days: int,
     timeout_seconds: int,
-    max_items: int = 8,
+    max_items: int = 4,
 ) -> tuple[list[dict], str | None]:
     """Google News RSS üzerinden son N gün içindeki kampanya haberlerini çeker."""
     encoded_query = quote_plus(f"{query} when:{lookback_days}d")
@@ -184,6 +304,7 @@ def _fetch_google_news_rss(
     cutoff = datetime.now(timezone.utc) - timedelta(days=lookback_days)
     items: list[dict] = []
     seen_local: set[str] = set()
+    kept_titles: list[str] = []
 
     for entry in getattr(feed, "entries", []):
         pub_dt = _parse_entry_datetime(entry)
@@ -195,16 +316,22 @@ def _fetch_google_news_rss(
         if not raw_title or not link:
             continue
 
+        if not _is_relevant_campaign_title(airline, raw_title):
+            continue
+
+        if _is_duplicate_story(kept_titles, raw_title):
+            continue
+
         source_name = "Google News"
         source_obj = entry.get("source")
         if isinstance(source_obj, dict) and source_obj.get("title"):
             source_name = f"Google News ({source_obj['title']})"
 
-        # Başlık sonundaki " - Kaynak" kısmını koru ya da sadeleştir
         norm_url = _normalize_url(link)
         if norm_url in seen_local:
             continue
         seen_local.add(norm_url)
+        kept_titles.append(raw_title)
 
         items.append(
             {
