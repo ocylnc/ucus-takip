@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-19T21:18:00+00:00",
+  "last_updated": "2026-12-20T00:34:21+03:00",
   "prices": {
     "SAW-COV_2026-12-25_2026-12-27": 8400,
     "SAW-COV_2027-01-08_2027-01-10": 9039,
@@ -20,7 +20,37 @@
     "SAW-DIY_2027-04-16_2027-04-18": 17954,
     "SAW-DIY_2027-05-07_2027-05-09": 18727,
     "SAW-DIY_2027-04-09_2027-04-11": 19308,
-    "SAW-DIY_2027-06-04_2027-06-06": 21333
+    "SAW-DIY_2027-06-04_2027-06-06": 21333,
+    "SAW-VIE_2027-01-13_2027-01-20": 17943,
+    "SAW-VIE_2027-01-14_2027-01-21": 17943,
+    "SAW-VIE_2027-01-19_2027-01-26": 17943,
+    "SAW-VIE_2027-02-01_2027-02-08": 17943,
+    "SAW-VIE_2027-02-02_2027-02-09": 17943,
+    "SAW-VIE_2027-03-23_2027-03-30": 17943,
+    "SAW-VIE_2027-04-06_2027-04-13": 17943,
+    "SAW-VIE_2027-04-07_2027-04-14": 17943,
+    "SAW-VIE_2027-04-08_2027-04-15": 17943,
+    "SAW-VIE_2027-04-13_2027-04-20": 17943,
+    "SAW-BER_2027-01-13_2027-01-20": 17557,
+    "SAW-BER_2027-01-16_2027-01-23": 17557,
+    "SAW-BER_2027-01-17_2027-01-24": 17557,
+    "SAW-BER_2027-01-18_2027-01-25": 17557,
+    "SAW-BER_2027-01-19_2027-01-26": 17557,
+    "SAW-BER_2027-03-23_2027-03-30": 17557,
+    "SAW-BER_2027-03-24_2027-03-31": 17557,
+    "SAW-BER_2027-03-25_2027-04-01": 17557,
+    "SAW-BER_2027-03-26_2027-04-02": 17557,
+    "SAW-BER_2027-03-27_2027-04-03": 17557,
+    "SAW-PRG_2027-01-15_2027-01-22": 17762,
+    "SAW-PRG_2027-02-05_2027-02-12": 17762,
+    "SAW-PRG_2027-02-06_2027-02-13": 17762,
+    "SAW-PRG_2027-02-12_2027-02-19": 17762,
+    "SAW-PRG_2027-02-13_2027-02-20": 17762,
+    "SAW-PRG_2027-03-25_2027-04-01": 18024,
+    "SAW-PRG_2027-03-26_2027-04-02": 18024,
+    "SAW-PRG_2027-03-27_2027-04-03": 18024,
+    "SAW-PRG_2027-03-31_2027-04-07": 18024,
+    "SAW-PRG_2027-04-13_2027-04-20": 18024
   },
   "seen_campaigns": {
     "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBUZzlQd2x4QTF4Q28zLWY0LWFKWWxCanZiZkVlQXdITmc3M0xkS0lTVzFtQV9hUjVnLWJVSU5qcGtKWXNFRHVZRUFDUWpGeVFoeTY5TVFaMXVHbldZV2JTNUk2cjI3QQ": {
@@ -136,6 +166,21 @@
     "https://news.google.com/rss/articles/CBMioAFBVV95cUxNc0J1em40R1dJNWpUNDlJdm9YeGFpZ2ZrZXNxWjNXLVJZN0RQam84TDZXdW8tQlVKRXFEM3AzSUJNSE5DOXhQWm1ETUNyb1k3ZXRhd25fMjVMZHFqODZVRF95cVZBR3VTbmVEQWpxdDZaM2h3TjF2ay12WUtyTWtZM1JnX3hOeGNZUFN3dll3NmpjMG5qOUhWdG42dldDUWNU": {
       "airline": "AJet",
       "title": "AJet’ten 29 dolara yurt dışı bileti! 140 bin koltuk satışta - Saray Medya",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQMXk0dUVRazU5SENvTWQ1NFdHbzhheHhvS2tuRXZtUDhhSXIxUTYySHJaSXByaktFRmtSTk1YTnJfZEZYek10ZnppR3BhNnB0aUVPeWtGdHYtdkNFRndkcHRUQTRraVVvYUtJM09VNUxvcllnT28yRWVSbzhKT3p4LWJsZl8zX2ptUUd3NjFvYTJRaEJLLVlxMF9wNFB6U05XQkt4WG5yVkp6azdRMmZXQW5PanFuVUppTG15bmZjSTFUVWgxeEV6MlBLTF9jOFY1c1p2eEZHMUNtSGs": {
+      "airline": "THY",
+      "title": "THY Take-Off 101 başvuruları ne zaman? Take-Off 101 yetenek programı başvuru şartları neler, kimler katılacak? - Yeni Şafak",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMinAFBVV95cUxOZVBVV1c2U3FOcE80UGtneXJ5MU5WRkg1LUNlNmJaRlBRemtNZnlfUU9vZjJQZEY1YnlidVR1OF8yblBCUG1hbkRrdTREQUNMM2RtWG1MQ3BhTXZEQmxsblg3cUlLb0NNZF9aZjJQeExQUDZmdWF3UzhGMS00N1BjMWZ0SVB6Y3pJWDNNMlNKSlVvQUJLcFF1LXhad0U": {
+      "airline": "THY",
+      "title": "THY’den Taipei Uçuşlarına Sakura İndirimi: SAKURA10 Koduyla Yüzde 10 Fırsat - HavaHaber",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMivwFBVV95cUxOTUxxQmt6NHpiUjNBQTVVdGNLQzh2emMxN1VUblJacE9Wc0Y0X2V4cEcyb3Z0QlBadmtwX2ViX25LS3RtTXpjSXE2Y0ltbHRka1BIOTVXeFhpZXVEVXdRbElualRCLWJqSmltVTdYeVpwWWxmSjI1OGZXQThFRzAxMHVaM2o3cFVXZ1VjNmJZYmZGYkxxREpuaFB1ZUFHbGk0YTNVS01xeWVGbFNrcU9VdXNFT3ZBMXF0YlkwZVRsTQ": {
+      "airline": "THY",
+      "title": "THY ve Pegasus'ta indirimli uçak bileti için son günler! Hangi hatlarda geçerli? - Doğayı Dinle",
       "first_seen": "2026-12-19"
     }
   }
