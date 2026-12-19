@@ -6,6 +6,7 @@ import html
 import os
 import smtplib
 import ssl
+import time
 from datetime import date, datetime
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -505,12 +506,12 @@ def render_html_report(config: dict, report_data: dict) -> str:
 
 
 def send_email(subject: str, html_body: str) -> tuple[bool, str]:
-    """Gmail SMTP üzerinden HTML e-posta gönderir."""
+    """Gmail SMTP üzerinden HTML e-posta gönderir (587 STARTTLS + 465 SSL yedekli)."""
     smtp_user = os.getenv("SMTP_USER", "").strip()
     smtp_password = os.getenv("SMTP_APP_PASSWORD", "").strip()
     email_to_raw = os.getenv("EMAIL_TO", "").strip()
     smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com").strip() or "smtp.gmail.com"
-    smtp_port = int(os.getenv("SMTP_PORT", "465").strip() or "465")
+    smtp_port = int(os.getenv("SMTP_PORT", "587").strip() or "587")
 
     if not smtp_user or not smtp_password or not email_to_raw:
         return (
@@ -528,20 +529,38 @@ def send_email(subject: str, html_body: str) -> tuple[bool, str]:
     msg["To"] = smtp_user
     msg.attach(MIMEText(html_body, "html", "utf-8"))
 
-    context = ssl.create_default_context()
-    try:
-        if smtp_port == 465:
-            with smtplib.SMTP_SSL(smtp_host, smtp_port, context=context, timeout=25) as server:
-                server.login(smtp_user, smtp_password)
-                server.sendmail(smtp_user, recipients, msg.as_string())
-        else:
-            with smtplib.SMTP(smtp_host, smtp_port, timeout=25) as server:
-                server.ehlo()
-                server.starttls(context=context)
-                server.ehlo()
-                server.login(smtp_user, smtp_password)
-                server.sendmail(smtp_user, recipients, msg.as_string())
-    except (smtplib.SMTPException, OSError) as exc:
-        return False, f"SMTP gönderim hatası: {type(exc).__name__}: {exc}"
+    if smtp_port == 465:
+        attempts = [(465, True), (587, False)]
+    elif smtp_port == 587:
+        attempts = [(587, False), (465, True)]
+    else:
+        attempts = [(smtp_port, False)]
 
-    return True, f"E-posta BCC olarak gönderildi ({len(recipients)} alıcı)"
+    context = ssl.create_default_context()
+    attempt_errors: list[str] = []
+
+    for idx, (port, use_ssl) in enumerate(attempts):
+        try:
+            if use_ssl:
+                with smtplib.SMTP_SSL(smtp_host, port, context=context, timeout=30) as server:
+                    server.login(smtp_user, smtp_password)
+                    server.sendmail(smtp_user, recipients, msg.as_string())
+            else:
+                with smtplib.SMTP(smtp_host, port, timeout=30) as server:
+                    server.ehlo()
+                    server.starttls(context=context)
+                    server.ehlo()
+                    server.login(smtp_user, smtp_password)
+                    server.sendmail(smtp_user, recipients, msg.as_string())
+            return True, f"E-posta BCC olarak gönderildi ({len(recipients)} alıcı, port {port})"
+        except smtplib.SMTPAuthenticationError as exc:
+            return (
+                False,
+                f"SMTP kimlik doğrulama hatası (SMTP_USER/SMTP_APP_PASSWORD kontrol edin): {exc}",
+            )
+        except (smtplib.SMTPServerDisconnected, smtplib.SMTPException, OSError) as exc:
+            attempt_errors.append(f"port {port}: {type(exc).__name__}: {exc}")
+            if idx < len(attempts) - 1:
+                time.sleep(2)
+
+    return False, "SMTP gönderim hatası: " + " | ".join(attempt_errors)
