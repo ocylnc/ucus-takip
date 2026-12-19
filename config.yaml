@@ -58,7 +58,7 @@ routes:
     - code: "COV"
       name: "Çukurova / Adana"
       enabled: true
-      target_price_try: 12000 # 3 kişi gidiş-dönüş toplam (yer tutucu)
+      target_price_try: 10000 # 3 kişi gidiş-dönüş toplam (gerçek piyasa eşiği)
       round_trip_days: 2
       outbound_weekdays:
         - "friday"
@@ -66,7 +66,7 @@ routes:
     - code: "DIY"
       name: "Diyarbakır"
       enabled: true
-      target_price_try: 13500 # 3 kişi gidiş-dönüş toplam (yer tutucu)
+      target_price_try: 12000 # 3 kişi gidiş-dönüş toplam (gerçek piyasa eşiği)
       round_trip_days: 2
       outbound_weekdays:
         - "friday"
@@ -74,7 +74,7 @@ routes:
     - code: "GZT"
       name: "Gaziantep"
       enabled: true
-      target_price_try: 13000 # 3 kişi gidiş-dönüş toplam (yer tutucu)
+      target_price_try: 11000 # 3 kişi gidiş-dönüş toplam (gerçek piyasa eşiği)
       round_trip_days: 2
       outbound_weekdays:
         - "friday"
@@ -83,20 +83,20 @@ routes:
     - code: "VIE"
       name: "Viyana"
       enabled: true
-      target_price_try: 32000 # 3 kişi gidiş-dönüş toplam (yer tutucu)
+      target_price_try: 19000 # 3 kişi gidiş-dönüş toplam (gerçek piyasa eşiği)
       round_trip_days: 7
       outbound_weekdays: []
 
     - code: "BER"
       name: "Berlin"
       enabled: true
-      target_price_try: 35000 # 3 kişi gidiş-dönüş toplam (yer tutucu)
+      target_price_try: 18500 # 3 kişi gidiş-dönüş toplam (gerçek piyasa eşiği)
       round_trip_days: 7
       outbound_weekdays: []
 
     - code: "PRG"
       name: "Prag"
       enabled: true
-      target_price_try: 34000 # 3 kişi gidiş-dönüş toplam (yer tutucu)
+      target_price_try: 19000 # 3 kişi gidiş-dönüş toplam (gerçek piyasa eşiği)
       round_trip_days: 7
       outbound_weekdays: []
