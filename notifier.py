@@ -525,7 +525,7 @@ def send_email(subject: str, html_body: str) -> tuple[bool, str]:
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
     msg["From"] = smtp_user
-    msg["To"] = ", ".join(recipients)
+    msg["To"] = smtp_user
     msg.attach(MIMEText(html_body, "html", "utf-8"))
 
     context = ssl.create_default_context()
@@ -544,4 +544,4 @@ def send_email(subject: str, html_body: str) -> tuple[bool, str]:
     except (smtplib.SMTPException, OSError) as exc:
         return False, f"SMTP gönderim hatası: {type(exc).__name__}: {exc}"
 
-    return True, f"E-posta gönderildi: {', '.join(recipients)}"
+    return True, f"E-posta BCC olarak gönderildi ({len(recipients)} alıcı)"
