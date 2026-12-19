@@ -1,5 +1,142 @@
 {
-  "last_updated": null,
-  "prices": {},
-  "seen_campaigns": {}
+  "last_updated": "2026-12-19T21:18:00+00:00",
+  "prices": {
+    "SAW-COV_2026-12-25_2026-12-27": 8400,
+    "SAW-COV_2027-01-08_2027-01-10": 9039,
+    "SAW-COV_2027-01-15_2027-01-17": 10444,
+    "SAW-COV_2027-02-19_2027-02-21": 11242,
+    "SAW-COV_2027-02-26_2027-02-28": 11628,
+    "SAW-COV_2027-04-16_2027-04-18": 16320,
+    "SAW-COV_2027-06-18_2027-06-20": 17101,
+    "SAW-COV_2027-04-23_2027-04-25": 17245,
+    "SAW-COV_2027-06-11_2027-06-13": 17312,
+    "SAW-COV_2027-04-02_2027-04-04": 17650,
+    "SAW-DIY_2026-12-25_2026-12-27": 10782,
+    "SAW-DIY_2027-02-12_2027-02-14": 11996,
+    "SAW-DIY_2027-02-19_2027-02-21": 12489,
+    "SAW-DIY_2027-02-26_2027-02-28": 13166,
+    "SAW-DIY_2027-01-08_2027-01-10": 14149,
+    "SAW-DIY_2027-06-11_2027-06-13": 17512,
+    "SAW-DIY_2027-04-16_2027-04-18": 17954,
+    "SAW-DIY_2027-05-07_2027-05-09": 18727,
+    "SAW-DIY_2027-04-09_2027-04-11": 19308,
+    "SAW-DIY_2027-06-04_2027-06-06": 21333
+  },
+  "seen_campaigns": {
+    "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBUZzlQd2x4QTF4Q28zLWY0LWFKWWxCanZiZkVlQXdITmc3M0xkS0lTVzFtQV9hUjVnLWJVSU5qcGtKWXNFRHVZRUFDUWpGeVFoeTY5TVFaMXVHbldZV2JTNUk2cjI3QQ": {
+      "airline": "THY",
+      "title": "Engelli uçak bileti nasıl alınır? İndirim oranları ve şartlar - HavaHaber",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPZy1FTG42dEVRRU1aVW9DYlN5MEtRTDUzdnFMdUdkVkdqSjAxdF9meVVaOHhubTFHbWJTRVpnOEF0cEFxRzdSU0Zqc28zOFVMSl9mUm5pZDhUTlo5enkxT0JldV90eTA0UVdEdG5ERFRIVHBYZkt6QlhGcFMwb1NTTVo5cGlPNnJaMWNVemx0aW82NGt5ZUx1Z1JrNDZleUdhUnJJcmJKNDdEMmVVNTZzSGRkY1Jmd0cybERteDBFZDdlTmpxNzdmWjBDQ294LTZ5YUM2OW5tbklydUE3YWF0T1BfZU1sOG1jU2hzeXpySXE": {
+      "airline": "THY",
+      "title": "AJet yurt dışı uçak bileti kampanyası başladı! İndirimli bilet fiyatları, uçuş tarihleri ve kampanya şartları - Yeni Şafak",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQUHFKd01WLWJ2TlN6eHQ2aUUtM1JGWDdqT0NYWXRGQlg5MjRFVF9FZUd5cmtEalBQYXR6QmN4eEhYVHpLNklmWmhFTDJRYmNPVWFUV29UWUV0LVhsY1ZrR3BFWVE3TVRYUU9uM0ItbDdaMXljQXBhVm1iNHh0Rnd4X2xtU3UxX3RReHhMYi1uOXIweTF2eTFKdEFIZFE1TWtabGxVN0tYT055OTdmb1dVT3BsTkFRVHVuZWtlVzB6d0Rtbm8": {
+      "airline": "THY",
+      "title": "Rusya-Türkiye uçuşlarında kritik süreç! Gözler THY ve Aeroflot'a çevrildi - AirportHaber",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxPVkxUYzBCcGJNZERMSGtRbGcxb1FIbllLV05WMndnLVBXRHZfY01ERnhkVFAwQUVjakt0TU1tUmd4czl6ZHpFNmdqcjhMYTVmN0gxcHZZQndQZUQxOG1xVHpIMXVKNHIxRTd2VU1RX2FMYm5GVFFLS3pLRVRoZXZlTnFoLUdNS3BpRjMta2hpcw": {
+      "airline": "THY",
+      "title": "THY, Piramitler Yarı Maratonu’nun İkinci Kez Partneri Oldu - AirlineHaber",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUGVEZDd1R3pRbVBJSmxaWk9fUjN2UnNZclgybWZMZE9NNFE4bGM4d3pYMVdOSkJWazd5NVNNNGF5ek50RHNGalkyZEpNMmEwMjVTMUU4U1htV2ctNV9BNlNZSkNyMzNrbWI1LTY1ZHNnRDBvdXdQc3l2S2ZVOFY5Ujg5M09uZWhqdUdhR2ozQzk5S3dOYkdhUE5WUQ": {
+      "airline": "THY",
+      "title": "THY'den üniversite öğrencilerine yarı zamanlı iş fırsatı! Başvurular başladı - A Haber",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMirgFBVV95cUxNN2tmSEZEa0RJdGdkbXRIS2d4X0k5UHd2Z3lha3llMFg5T2k4LW1jZFU5WEs0RVFORWV4M05EYVBreUYxclJpVEMyYjcyWmptSUYzcW5IS3FLWVBuV24wUE5sTzBWaDROb216ekNGTU1UOHR6M2ZheFFsYTNEMExTZTJ6RldUQ1ByeTQ2alBlRVFBNElIbVRkN0lTd3ZqWFVWYjF6emZ2NkRYYUF6S2fSAbMBQVVfeXFMUExKbDJjSWJYVEtWbG5PS0JjTHRZYmxrUEtYamN0RHhZODBWajE2ZVVaRkZUMzJVUmdyLVNxQ25MTnJxdjJRczg2UkxmRWVGeW4yUWRoSHo0VjJZbE1LSXgtTDB6VDI0NGNsckdKTGdmY3hKSUN0VmtINm8yV0RrZk1IS09lSW5rNlJOVUYtS0FhZGxZVFhZTXFmY3Y1Z2dkWU9vZHotSUtnZjdPWi11T2w3bFE": {
+      "airline": "THY",
+      "title": "AJet indirimli bilet satıyor. 1.330 TL’den bilet almak için 16 Aralık son gün! - SuperHaber",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMVdjQnFtTFdpczUwZ2RXOVNPZmt1ZFktdzNLMUtieXVaazZfajhjSkZNd1ZGUV9ZUHNSSWpxZU1yaHk0R202UEY5RVJVOTRqLUZZZkxKajNUU0w0THdVOVNFeWtpa0dkcmVoVFIzUUxfX21zcWNDT09rbVNmZmJSUkVSUW41RjdjN3FXUWh6Vmx5eXpLbnp0LXBOM00": {
+      "airline": "THY",
+      "title": "Çağıner: Uçak Biletlerini Ucuzlatacak Projemiz Hazır - Haber Kıbrıs",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMipgFBVV95cUxOVnN5dnFsaU5scmttcjBtMnVJM00wR05SbmNEc0N0NUNVa3ZFM2hXTFZuRXBZLUtFV3RydkZBVlJPbmNrOGd5VWpITmdNanJLb3ZxU0tkMTYybDdrd3dna1dHVWs3REF5ZmtqU3V5SjduejM2TWxPQVBNcEFZaUVOVE5rT2VHUkt2VGFlX1NCc0ZyV0tkbVMtS09pWVdjblAzSnkyU1JR": {
+      "airline": "THY",
+      "title": "THY, Piramitler Yarı Maratonu’nda üst üste ikinci kez resmi havayolu partneri oldu - HavaHaber",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQY2FmR0otWXozUG01UU8zTGhRdFVKQ1VXUk9wbzBMX1VZbmdxdGloQWNNSGpxcmtqQXd2VWFST1p2bVZCaHZ5QkFHcWxaNkZQRHVtZHoyc0VFZDlwQUdIZkVpZjNfQV9wNmR2bGlXNWNhYWNqajJPQ2dJWXk4UGpPV0poQXBORDA2N2JGZEQzbk40Z0ZUZUwyNEYxMEVrUkdsSlh6Z3pGSW9tcEtNd3VncjFPeFJ5WEswNHJ2UTlCTkllNVNGZUlDbk1tbEZQTDhGVElxTG1vNmJrZG83aHZYcjFweXJFRHJweE5idw": {
+      "airline": "Pegasus",
+      "title": "Pegasus yurt dışı uçak bileti kampanya tarihleri ve şartları || 11 Euro'ya uçma fırsatı! Pegasus bilet nasıl nereden alınır? - Hürriyet",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQTW04TDFBYVZaM1BIbGsxaGV6MkRJbGRtUGN0WEJITFU2SXgzOTZvU2lZVEUxT09CaF9JY2tlZENJV25oVXNqaHpYeEF5cXFualVCWHZhVlhWSWtGNy1mUVVCbl9uZURxM1h1VXJLNm9RdjgwVmwzVW0zRjRzRnduRjZ0M19vUm9QUFA5RU85TE9jV3ZPRTB6Q1lkczVYSWljNDBoV0ZBNmNwTWpMeEFHU3BtZWctYmdoMXUzZS12aV9VSVMwVE9BaXNWUkFLTVkzUHNISUhBbVJGbXgtSnM4SG1aVEtwSFB5S2JiTXRFWlI5N0tJTGpvNFU1YkZmQQ": {
+      "airline": "Pegasus",
+      "title": "PEGASUS BİLET KAMPANYASI | 11 Euro'ya indirimli Pegasus yurt dışı bileti nasıl ve nereden alınır, hangi uçuşlarda, ne zaman geçerli? - Milliyet",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQjhYQ2NJb2NfX25HakhfNXBtWEtQUEdBQmp3ei03SzgyRElCT2Z6RnlRWHdJTmxscmstOVJrU2h6MEJGYUVVMWt0aXdpblczTHQyWWFkX0VxTWUxOHBJN0FRejE1OThlS1VrZmJQekdxbFpFd0VtM3lQMzY3c2hZX0VFRDdvWnVCTC15OFRnUkhJUHlRM3pCaVphYk4": {
+      "airline": "Pegasus",
+      "title": "Pegasus'tan yurt dışı uçuşlarda 600 liraya bilet kampanyası - CNBC-e",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcTV2OU9xUVdTdmlQY0FwZzF5dldrZGlXUGlrd2JJZ3puOEo5bXVOYkR6RW4ySkR5bDBlcHJTYnBaZENubzFjN19pR0UyazN4MnBVQ0VsRUszbmlwUFlJd2dUcFp0RHBtdEhCcVZCVXdBQkcxN1BBTERyYmd5MzBhTmJPUGpPVkRhMkZHOUQweU80eDBfaVZfLVdMa25CWVViUU1sNlVJYWFSVFpiVnI5QUl1REs": {
+      "airline": "Pegasus",
+      "title": "Pegasus'tan 11 euroluk yurt dışı bileti kampanyası: Hangi ülkelere indirimli uçulacak? - Manşet Haber",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVnNCODQ4WUlGakNiSFItdEl1eWpyOXVXUHlIaDhIRTFlQXlWM2ptS3cwLWRxWVhpTFE0Y1Bad25MNUNxWnpraFRrVEt4VUxINGJkVl9mZi1sN0FhRlNuckJ4dFltUUliQWdweUdUbVBWNjd2eTZpOFZMVlZ4Q21TZ2M3dzZrYXBDb21xa0d5aGtfYmpPOF9zLU9QN3htRGtNUTFnRUNBcllVeFI3enVwU2Zzak9IVzZHdkRJUGtOLUFNdw": {
+      "airline": "Pegasus",
+      "title": "Pegasus'tan yurt dışına 600 TL'ye uçak bileti kampanyası! İşte geçerli rotalar ve son başvuru tarihi - Yeşil Afşin Gazetesi",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMihgFBVV95cUxOWmxGcGJUbndiZzJBYnVuVE5vUHF6RzIwWTZkN1o0NFpNQmd1elZnX3A5T3FieUZtU1hPNC1Xa2h4c1FmYjBXSEpGcDRCOU5OMkhnaW9PNGxtWXVWVFNiUFMwSW5tczlTQkVQWEtCaFA2QlhxcU0tVTIxVmRUc2pha0otaVI0QQ": {
+      "airline": "Pegasus",
+      "title": "Pegasus yurt dışı uçak bileti kampanyası başladı: Hangi ülkelere indirimli uçulacak? Kampanyalı biletler ne kadar? - 24 Saat Gazetesi Ankara",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRmNZVHRtODZ2N05udGFZbUVuUElQSnVBNURNbDBLaHNCZE9fbFZSRnIwUUxsdHJrS2VqeVNSX1hHUTlxVG5RMzRldnBjYVBFR3FJSzFDZXZWalhLaWYtbG9Ia2REYUUxWWc0b3M1S1hBaXJWS3prSFNEcXJrLWlJVHhHQk5wQlFjdzBfbzRIUU9vUzhRZlRwT2tqQlY3SHBPZ2fSAZ8BQVVfeXFMTld1WFIwRUI1aVRqZEN0aU84M3NJbTNsOHhOVEVGSE5qTTN0VXF3SlVGRVctOEdOV2J3YjFaSGpTUUt4cWl5THRDNkJ1RzJ1Z0I3Q2V3VGVjcF8xSm43WjlvWkg2YW82YnJySUxCU1dDb0JnUDhtOUJMdTB4QzNhZFN2aVlTbjljTGJpcFUxR2JUYnpqYWE1MUxMOHV0TXRB": {
+      "airline": "Pegasus",
+      "title": "Pegasus’tan yıl bitmeden 120 bin koltukluk indirim fırsatı - Turizm Ajansı",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOdEFwZU80WUZsQ2d1WmUtWmJVWmo2WlRnd2lacWgzbnJ5WlV5cElLa1JlVEkzYTltY3RFRmV1ZExKOU4zbTM3OGthblF5aDBRbFNVY3ZlU09RdUZqNkY3TTUteGFYSXNGUTNMeUxjckNPNGRUYk1UN29acjRZTk1kVGJmd3FEd2cxZ1FBUE1ZS0oweFNUZGRaLXJyRExucVdPVERMMkZRSG4zYldENHgyamhQWEUycUxSZlBKbTZ4VndpWVRNcWpyYmtCMEd2WFk4dnB2Y0J6QVhneXN3UFRUenlxcUd3TGM": {
+      "airline": "Pegasus",
+      "title": "Pegasus, 150 bin koltuğu 11 Euro + vergilerle satışa çıkardı! Yurt dışı destinasyonları belli oldu - Ekonomim",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMikAFBVV95cUxNUzV3dW5IcWtabEtwX1lSbGRMYVBLbWE1NXJ0STRZOC03c194OHhsRUFteGhhWGpLUXYtTEZQazlYYVJfZGVwa0VfWWlob1BsUGdVaU43M2I4WmF3WVp3OHN6UEhzemVKTjBQSG9hNmxFdjBsck91bXRobmNSN0RXQ0s0Q251WkI1a2d2NjE3S2nSAZYBQVVfeXFMTndWd3huOWFINkNnRktFX3U3TGhUUmVoTVBEaHF5cVhQZVpaNWJjZzRhdXVEZk1heDFDZXE3X0ZvVXZLSW5McjZ1R0FkamxiVFloc1Vacm56aW5TWEU3V2l2a2ZuNnhCTGtOOS00amlyY3l3aUlJUk9QMjVMVUk2Mm90NGJFUHd1SnZjeDJtQzlEb01vV2Vn": {
+      "airline": "AJet",
+      "title": "AJet'ten 495 liraya uçak bileti kampanyası - NTV Haber",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPWm1RNlh5Q2poSkZjS3BqXzFvM0ttWTFMOEJYUEtPZFNYb0lURGJHX1lyYV90X3JpcjFmNThFSEcyS1p5YnVVQ3dtVzZiRTR5eDJwZ1JJMkdsM3dmOXlkOWdHZlR5RF9UVkZqY2J3NWxNakxoTU9sYi1VSlRtc2k5eGwtZ2lib0I0WXhWTDBNd1NxTW1hQ2dVejNQTGk2dnZJWUgxUVYxci1LTnFLVlBVNTNSRW93SEt4bG5qMExaOWV0Zk5DOWk4dUxZa3luZ0ZKZWxMZjZydWdNTHNxZGN1NXg3dko3SVhlbVlWTGhCRmFuZEpDdHA2OThSRmFlUUVRUGJERGZKYjRpSk4zRkwxbU5GZ0VOQlozSVR0TlNSRHJkZHoxZUFrdDhB": {
+      "airline": "AJet",
+      "title": "AJET İNDİRİMLİ BİLET KAMPANYASI 2026: Ucuz uçak biletleri satışa çıktı! AJet yurt dışı bilet kampanyası ne zaman bitiyor, şartları neler, hangi ülkelerde geçerli? - Habertürk",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE9tajcwOEdIRHpVSHN3VmFoYzI1YjlVbXVYSldxMXlrNVdxeE5QNWFXVzBXOUY4b1RnNHJjSU1rVVNSMkRjVzhuZ3VWQWdpTHcxUTZCOU95MGNPWklIemJQS0ZKQ01pWlk4Z2hzak5DWmN5dlBEV0xVOWFR": {
+      "airline": "AJet",
+      "title": "AJet'ten 495 liraya uçak bileti kampanyası! - Manşet Haber",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMihgFBVV95cUxPR282VG50Qk1pamJfbVpoZm84VXhQV3pkWkxtVWJ2bk90dzczQWRsb0VibUg2R0JEemlveGUxeVRoRUE1ZlJLeUh3UEJtSXlheEFJRDNwTFhtOF9BQ0xkaFBJREY3VVVBUXdwSUZ5NUhmeU12NlNrSXc2bnlFOWpSV2ZnLXQ3Zw": {
+      "airline": "AJet",
+      "title": "AJet'ten 495 TL'ye uçak bileti kampanyası! - Haber61",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMinAFBVV95cUxQeW9xZmtBNW9jVE01YV9kQkxMa1JNZ25Wdy1ycEpFQkN1dUNVOHprRnQxa1QwR2RMekV4aklaT29ycUJiTmEtT2psTDRDc1dvYzFPV0czZUNRWFVTM2hWYkhpcDMyYVh0WWtXLUk5Sjlfa004TWRiSFFvdHpid3RnU3QwMGEyY0dnTTEzQjVEZXdXbHNRYmRadEFPNEo": {
+      "airline": "AJet",
+      "title": "Uçak bileti alacaklara AJet'ten müjde! İndirim başladı - Pusula Haber",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVW4tU29iZUk1MW4tdVVuUFJQQnFQZV9FbWZXX1dfUlZiZUVZTW93bVhwSHJGSnNxN3RybHV4cEttT0NMYXBXVG0wQkg3T1JOdTZ2UnNmbzA3NVZTbTYwaV9oNXdXbFcyY0lkckpkVGpXWkdWUzdkOU11VDRsM0stRnBNckVtWEJWd3lmTm1KNXhWUjNOR1V0am1kb2FLU0txdE5UUXBTdjd2dzBsVHdPd2tiU3dWS3JOd3otdEg5emtJQQ": {
+      "airline": "AJet",
+      "title": "AJet'ten Yurt Dışı Uçak Bileti Kampanyası! Biletler 29 Dolar + Vergilerden Başlıyor: Son Gün 16 Aralık - Yeşil Afşin Gazetesi",
+      "first_seen": "2026-12-19"
+    },
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxNc0J1em40R1dJNWpUNDlJdm9YeGFpZ2ZrZXNxWjNXLVJZN0RQam84TDZXdW8tQlVKRXFEM3AzSUJNSE5DOXhQWm1ETUNyb1k3ZXRhd25fMjVMZHFqODZVRF95cVZBR3VTbmVEQWpxdDZaM2h3TjF2ay12WUtyTWtZM1JnX3hOeGNZUFN3dll3NmpjMG5qOUhWdG42dldDUWNU": {
+      "airline": "AJet",
+      "title": "AJet’ten 29 dolara yurt dışı bileti! 140 bin koltuk satışta - Saray Medya",
+      "first_seen": "2026-12-19"
+    }
+  }
 }
