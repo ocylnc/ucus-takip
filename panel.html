@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ucus-takip · Yönetim Paneli</title>
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      padding-bottom: 56px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.2);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 4px 0;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 13px;
+      color: #dbeafe;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .alert {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+      display: none;
+    }
+
+    .alert.show { display: block; }
+    .alert-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .alert-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .alert-success { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1e293b;
+      padding: 6px 0;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .preview-box {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .preview-box.warn {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .preview-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .stat-value.over { color: var(--danger); }
+    .stat-value.ok { color: var(--success); }
+
+    .period-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .period-chip {
+      font-size: 12px;
+      background: #e0f2fe;
+      color: #0c4a6e;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .route-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fcfdff;
+    }
+
+    .route-card.disabled {
+      opacity: 0.65;
+      background: #f8fafc;
+    }
+
+    .route-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .route-title {
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      font-family: inherit;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-outline { background: #fff; border-color: #cbd5e1; color: #1e293b; }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger-outline { background: #fff; border-color: #fca5a5; color: var(--danger); }
+    .btn-danger-outline:hover { background: var(--danger-bg); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .yaml-preview {
+      width: 100%;
+      min-height: 220px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid #1e293b;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      max-width: 380px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      font-size: 13px;
+      z-index: 999;
+      display: none;
+    }
+
+    .toast.show { display: block; }
+    .toast.success { background: #14532d; }
+    .toast.error { background: #991b1b; }
+    .toast a { color: #93c5fd; }
+
+    .file-input-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .file-input-wrap input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 18px; }
+      .card { padding: 14px; }
+      .btn { width: 100%; }
+      .btn-row .btn-sm { width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div>
+        <h1>ucus-takip · Yönetim Paneli</h1>
+        <p>Rotaları, 3+3 aylık dönemlemeyi, yolcu profilini ve 3 kişilik hedef fiyatları tek dosyadan yönetin.</p>
+      </div>
+      <div class="hero-badges">
+        <span class="badge" id="badgeOrigin">Çıkış: SAW</span>
+        <span class="badge" id="badgePax">2Y + 1Ç</span>
+        <span class="badge" id="badgePeriods">3+3 Ay · Top 5</span>
+      </div>
+    </div>
+
+    <div id="cdnAlert" class="alert alert-danger">
+      <strong>js-yaml CDN yüklenemedi!</strong> YAML içe/dışa aktarma için internet bağlantısı gereklidir. Lütfen sayfayı yenileyin veya bağlantınızı kontrol edin.
+    </div>
+
+    <!-- 1. Genel ve Yolcu Profili -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>1. Genel Ayarlar ve Yolcu Profili</h2>
+          <div class="card-sub">Tüm aramalarda ve Google Flights bağlantılarında kullanılan temel parametreler.</div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="origin">Çıkış Havalimanı (IATA)</label>
+          <input id="origin" type="text" maxlength="5" placeholder="SAW">
+        </div>
+        <div class="field">
+          <label for="currency">Para Birimi</label>
+          <select id="currency">
+            <option value="TRY">TRY (₺)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="gl">Ülke Kodu (gl)</label>
+          <input id="gl" type="text" maxlength="2" placeholder="tr">
+        </div>
+        <div class="field">
+          <label for="hl">Dil Kodu (hl)</label>
+          <input id="hl" type="text" maxlength="2" placeholder="tr">
+        </div>
+        <div class="field">
+          <label for="adults">Yetişkin Sayısı</label>
+          <input id="adults" type="number" min="1" max="9">
+        </div>
+        <div class="field">
+          <label for="children">Çocuk Sayısı (2-11 yaş)</label>
+          <input id="children" type="number" min="0" max="8">
+        </div>
+        <div class="field">
+          <label for="childAges">Çocuk Yaşları (virgülle)</label>
+          <input id="childAges" type="text" placeholder="11">
+        </div>
+        <div class="field">
+          <label for="travelClass">Kabin Sınıfı</label>
+          <select id="travelClass">
+            <option value="economy">economy (Ekonomi)</option>
+            <option value="premium_economy">premium_economy</option>
+            <option value="business">business</option>
+            <option value="first">first</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Takvim, Dönemleme ve API Kota -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>2. Takvim, Dönemleme ve SerpApi Kota Ayarları</h2>
+          <div class="card-sub">Dinamik 6 aylık tarama, 3+3 aylık rapor kırılımı ve güvenli kota limiti.</div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="rollingMonths">Toplam Tarama Süresi (Ay)</label>
+          <input id="rollingMonths" type="number" min="1" max="12">
+        </div>
+        <div class="field">
+          <label for="periodMonths">Rapor Dönem Uzunluğu (Ay)</label>
+          <input id="periodMonths" type="number" min="1" max="12">
+          <span class="hint">3 = İlk 3 Ay + Sonraki 3 Ay (0 ek API kredisi)</span>
+        </div>
+        <div class="field">
+          <label for="minLeadDays">Başlangıç Gecikmesi (Gün)</label>
+          <input id="minLeadDays" type="number" min="0" max="90">
+          <span class="hint">Bugünden en az kaç gün sonrası aransın</span>
+        </div>
+        <div class="field">
+          <label for="calendarChunkMonths">API Parça Boyutu (Ay)</label>
+          <input id="calendarChunkMonths" type="number" min="1" max="12">
+          <span class="hint">Google kırparsa 3 veya 2 yapın</span>
+        </div>
+        <div class="field">
+          <label for="topN">Dönem Başı En Ucuz Uçuş (top_n)</label>
+          <input id="topN" type="number" min="1" max="15">
+        </div>
+        <div class="field">
+          <label for="maxSearches">Çalıştırma Başı Kota Freni</label>
+          <input id="maxSearches" type="number" min="1" max="100">
+        </div>
+        <div class="field">
+          <label for="timeoutSeconds">İstek Zaman Aşımı (sn)</label>
+          <input id="timeoutSeconds" type="number" min="5" max="120">
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <label class="checkbox-row">
+            <input id="nonstopOnly" type="checkbox">
+            <span>Yalnızca aktarmasız uçuşlar</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="quotaPreview" class="preview-box">
+        <div class="preview-stats">
+          <div class="stat">
+            <div class="stat-label">Pazartesi (Yurt İçi) Arama</div>
+            <div class="stat-value" id="statMonday">-</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Perşembe (Yurt Dışı) Arama</div>
+            <div class="stat-value" id="statThursday">-</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Tahmini Aylık Toplam</div>
+            <div class="stat-value" id="statMonthly">-</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Şehir Başı Listelenen Uçuş</div>
+            <div class="stat-value" id="statFlightsPerCity">-</div>
+          </div>
+        </div>
+        <div class="hint" style="margin-bottom:4px;"><strong>Bugüne göre canlı dönem önizlemesi:</strong></div>
+        <div id="periodChips" class="period-chips"></div>
+        <div id="quotaWarning" class="hint" style="margin-top:8px;color:var(--danger);font-weight:600;display:none;"></div>
+      </div>
+    </section>
+
+    <!-- 3. Kampanya ve Bildirim Kuralları -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>3. Kampanya Tarama ve E-posta Kuralları</h2>
+          <div class="card-sub">THY, Pegasus, AJet kampanya takibi ve e-posta gönderim koşulları.</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="grid">
+            <div class="field">
+              <label class="checkbox-row">
+                <input id="campaignsEnabled" type="checkbox">
+                <span>Kampanya taraması aktif</span>
+              </label>
+            </div>
+            <div class="field">
+              <label for="lookbackDays">Geriye Dönük Gün (lookback_days)</label>
+              <input id="lookbackDays" type="number" min="1" max="30">
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label>Takip Edilen Havayolları</label>
+            <div class="pills" id="airlinePills"></div>
+            <div class="btn-row" style="margin-top:8px;">
+              <input id="newAirlineInput" type="text" placeholder="Ek havayolu ekle..." style="max-width:220px;">
+              <button type="button" class="btn btn-outline btn-sm" id="addAirlineBtn">+ Ekle</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="field" style="margin-bottom:8px;">
+            <label for="subjectPrefix">E-posta Konu Öneki</label>
+            <input id="subjectPrefix" type="text" placeholder="Uçuş Takip Raporu">
+          </div>
+          <label class="checkbox-row">
+            <input id="alwaysSendMonday" type="checkbox">
+            <span>Pazartesi haftalık özeti her koşulda gönder</span>
+          </label>
+          <label class="checkbox-row">
+            <input id="onlyOnAlert" type="checkbox">
+            <span>Diğer günler yalnızca fırsat / yeni kampanya varsa gönder</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Rotalar -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>4. Hedef Rotalar ve Kurallar</h2>
+          <div class="card-sub">Hedef fiyat eşiği tüm yolcu profili için (örn. 2 yetişkin + 1 çocuk) <strong>toplam gidiş-dönüş</strong> tutarıdır.</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="addRouteBtn">+ Yeni Rota Ekle</button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="domestic" id="tabDomestic">Yurt İçi (Pazartesi)</button>
+        <button type="button" class="tab-btn" data-tab="international" id="tabInternational">Yurt Dışı (Perşembe)</button>
+      </div>
+
+      <div id="routesList"></div>
+    </section>
+
+    <!-- 5. Kaydetme ve GitHub Senkronizasyonu -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>5. Kaydetme, İçe Aktarma ve GitHub Senkronizasyonu</h2>
+          <div class="card-sub">İki yöntemle değişikliklerinizi kaydedebilirsiniz: Yerel dosya veya doğrudan GitHub reposu.</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Yerel Mod -->
+        <div class="preview-box" style="margin-top:0;">
+          <h3 style="margin:0 0 6px 0;font-size:14px;">Seçenek A: Yerel Mod (config.yaml)</h3>
+          <p class="hint" style="margin:0 0 12px 0;">Bilgisayarınızdaki mevcut <code>config.yaml</code> dosyasını yükleyip düzenleyebilir, yeni halini indirebilirsiniz.</p>
+          <div class="btn-row">
+            <span class="file-input-wrap">
+              <button type="button" class="btn btn-outline btn-sm">📂 config.yaml İçe Aktar</button>
+              <input type="file" id="importFile" accept=".yaml,.yml">
+            </span>
+            <button type="button" class="btn btn-primary btn-sm" id="downloadBtn">⬇ config.yaml İndir</button>
+            <button type="button" class="btn btn-outline btn-sm" id="copyYamlBtn">📋 Kopyala</button>
+          </div>
+        </div>
+
+        <!-- GitHub Sync -->
+        <div class="preview-box" style="margin-top:0;">
+          <h3 style="margin:0 0 6px 0;font-size:14px;">Seçenek B: Doğrudan GitHub Senkronizasyonu</h3>
+          <p class="hint" style="margin:0 0 10px 0;">GitHub bilgileri ve PAT yalnızca bu tarayıcının <code>localStorage</code> alanında saklanır.</p>
+          <div class="grid" style="margin-bottom:10px;">
+            <div class="field">
+              <label for="ghRepo">Repo (kullanici/repo)</label>
+              <input id="ghRepo" type="text" placeholder="ornek/ucus-takip">
+            </div>
+            <div class="field">
+              <label for="ghBranch">Dal (Branch)</label>
+              <input id="ghBranch" type="text" placeholder="main">
+            </div>
+            <div class="field">
+              <label for="ghPath">Dosya Yolu</label>
+              <input id="ghPath" type="text" placeholder="config.yaml">
+            </div>
+            <div class="field">
+              <label for="ghToken">GitHub PAT (Fine-Grained)</label>
+              <input id="ghToken" type="password" placeholder="github_pat_...">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" id="ghPullBtn">🔄 GitHub'dan Çek</button>
+            <button type="button" class="btn btn-success btn-sm" id="ghPushBtn">🚀 GitHub'a Kaydet (Commit)</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="ghClearBtn">Tarayıcıdan Temizle</button>
+          </div>
+          <div id="ghStatus" class="hint" style="margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:16px;">
+        <label for="yamlPreview">Canlı YAML Önizleme</label>
+        <textarea id="yamlPreview" class="yaml-preview" readonly></textarea>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const WEEKDAYS = [
+      { key: "monday", label: "Pzt" },
+      { key: "tuesday", label: "Sal" },
+      { key: "wednesday", label: "Çar" },
+      { key: "thursday", label: "Per" },
+      { key: "friday", label: "Cum" },
+      { key: "saturday", label: "Cmt" },
+      { key: "sunday", label: "Paz" }
+    ];
+
+    const PRESET_AIRLINES = ["THY", "Pegasus", "AJet"];
+    const LS_GH_KEY = "ucus_takip_gh_settings_v1";
+    const TR_MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+
+    const DEFAULT_CONFIG = {
+      origin: "SAW",
+      currency: "TRY",
+      gl: "tr",
+      hl: "tr",
+      passengers: {
+        adults: 2,
+        children: 1,
+        child_ages: [11],
+        travel_class: "economy"
+      },
+      search: {
+        engine: "google_flights_calendar",
+        rolling_months: 6,
+        period_months: 3,
+        min_lead_days: 3,
+        calendar_chunk_months: 6,
+        top_n: 5
+      },
+      api: {
+        max_searches_per_run: 10,
+        request_timeout_seconds: 25,
+        nonstop_only: false
+      },
+      campaigns: {
+        enabled: true,
+        lookback_days: 7,
+        airlines: ["THY", "Pegasus", "AJet"]
+      },
+      notifications: {
+        send_email_only_on_alert: false,
+        always_send_on_monday: true,
+        subject_prefix: "Uçuş Takip Raporu"
+      },
+      routes: {
+        domestic: [
+          { code: "COV", name: "Çukurova / Adana", enabled: true, target_price_try: 12000, round_trip_days: 2, outbound_weekdays: ["friday"] },
+          { code: "DIY", name: "Diyarbakır", enabled: true, target_price_try: 13500, round_trip_days: 2, outbound_weekdays: ["friday"] },
+          { code: "GZT", name: "Gaziantep", enabled: true, target_price_try: 13000, round_trip_days: 2, outbound_weekdays: ["friday"] }
+        ],
+        international: [
+          { code: "VIE", name: "Viyana", enabled: true, target_price_try: 32000, round_trip_days: 7, outbound_weekdays: [] },
+          { code: "BER", name: "Berlin", enabled: true, target_price_try: 35000, round_trip_days: 7, outbound_weekdays: [] },
+          { code: "PRG", name: "Prag", enabled: true, target_price_try: 34000, round_trip_days: 7, outbound_weekdays: [] }
+        ]
+      }
+    };
+
+    let state = structuredClone(DEFAULT_CONFIG);
+    let activeTab = "domestic";
+    let lastGithubSha = null;
+    let toastTimer = null;
+
+    function showToast(htmlMsg, type = "") {
+      const el = document.getElementById("toast");
+      el.innerHTML = htmlMsg;
+      el.className = "toast show" + (type ? " " + type : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 5000);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function addMonths(d, months) {
+      const targetMonth = d.getMonth() + months;
+      const year = d.getFullYear() + Math.floor(targetMonth / 12);
+      const month = ((targetMonth % 12) + 12) % 12;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      return new Date(year, month, Math.min(d.getDate(), daysInMonth));
+    }
+
+    function addDays(d, days) {
+      const out = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      out.setDate(out.getDate() + days);
+      return out;
+    }
+
+    function fmtTrDate(d) {
+      return `${String(d.getDate()).padStart(2, "0")} ${TR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function normalizeConfig(raw) {
+      const merged = structuredClone(DEFAULT_CONFIG);
+      if (!raw || typeof raw !== "object") return merged;
+
+      merged.origin = String(raw.origin || merged.origin).toUpperCase();
+      merged.currency = String(raw.currency || merged.currency).toUpperCase();
+      merged.gl = String(raw.gl || merged.gl).toLowerCase();
+      merged.hl = String(raw.hl || merged.hl).toLowerCase();
+
+      if (raw.passengers) {
+        merged.passengers.adults = Number(raw.passengers.adults ?? 2);
+        merged.passengers.children = Number(raw.passengers.children ?? 0);
+        merged.passengers.child_ages = Array.isArray(raw.passengers.child_ages)
+          ? raw.passengers.child_ages.map(n => Number(n)).filter(n => !Number.isNaN(n))
+          : [];
+        merged.passengers.travel_class = String(raw.passengers.travel_class || "economy");
+      }
+
+      if (raw.search) {
+        merged.search.engine = String(raw.search.engine || "google_flights_calendar");
+        merged.search.rolling_months = Number(raw.search.rolling_months ?? 6);
+        merged.search.period_months = Number(raw.search.period_months ?? 3);
+        merged.search.min_lead_days = Number(raw.search.min_lead_days ?? 3);
+        merged.search.calendar_chunk_months = Number(raw.search.calendar_chunk_months ?? 6);
+        merged.search.top_n = Number(raw.search.top_n ?? 5);
+      }
+
+      if (raw.api) {
+        merged.api.max_searches_per_run = Number(raw.api.max_searches_per_run ?? 10);
+        merged.api.request_timeout_seconds = Number(raw.api.request_timeout_seconds ?? 25);
+        merged.api.nonstop_only = Boolean(raw.api.nonstop_only);
+      }
+
+      if (raw.campaigns) {
+        merged.campaigns.enabled = raw.campaigns.enabled !== false;
+        merged.campaigns.lookback_days = Number(raw.campaigns.lookback_days ?? 7);
+        merged.campaigns.airlines = Array.isArray(raw.campaigns.airlines)
+          ? raw.campaigns.airlines.map(a => String(a).trim()).filter(Boolean)
+          : ["THY", "Pegasus", "AJet"];
+      }
+
+      if (raw.notifications) {
+        merged.notifications.send_email_only_on_alert = Boolean(raw.notifications.send_email_only_on_alert);
+        merged.notifications.always_send_on_monday = raw.notifications.always_send_on_monday !== false;
+        merged.notifications.subject_prefix = String(raw.notifications.subject_prefix || "Uçuş Takip Raporu");
+      }
+
+      if (raw.routes) {
+        ["domestic", "international"].forEach(group => {
+          if (Array.isArray(raw.routes[group])) {
+            merged.routes[group] = raw.routes[group].map(r => ({
+              code: String(r.code || "").toUpperCase(),
+              name: String(r.name || ""),
+              enabled: r.enabled !== false,
+              target_price_try: Number(r.target_price_try ?? 0),
+              round_trip_days: Number(r.round_trip_days ?? (group === "domestic" ? 2 : 7)),
+              outbound_weekdays: Array.isArray(r.outbound_weekdays)
+                ? r.outbound_weekdays.map(d => String(d).toLowerCase())
+                : []
+            }));
+          }
+        });
+      }
+      return merged;
+    }
+
+    function fillInputsFromState() {
+      document.getElementById("origin").value = state.origin;
+      document.getElementById("currency").value = state.currency;
+      document.getElementById("gl").value = state.gl;
+      document.getElementById("hl").value = state.hl;
+      document.getElementById("adults").value = state.passengers.adults;
+      document.getElementById("children").value = state.passengers.children;
+      document.getElementById("childAges").value = state.passengers.child_ages.join(", ");
+      document.getElementById("travelClass").value = state.passengers.travel_class;
+
+      document.getElementById("rollingMonths").value = state.search.rolling_months;
+      document.getElementById("periodMonths").value = state.search.period_months;
+      document.getElementById("minLeadDays").value = state.search.min_lead_days;
+      document.getElementById("calendarChunkMonths").value = state.search.calendar_chunk_months;
+      document.getElementById("topN").value = state.search.top_n;
+
+      document.getElementById("maxSearches").value = state.api.max_searches_per_run;
+      document.getElementById("timeoutSeconds").value = state.api.request_timeout_seconds;
+      document.getElementById("nonstopOnly").checked = state.api.nonstop_only;
+
+      document.getElementById("campaignsEnabled").checked = state.campaigns.enabled;
+      document.getElementById("lookbackDays").value = state.campaigns.lookback_days;
+      document.getElementById("subjectPrefix").value = state.notifications.subject_prefix;
+      document.getElementById("alwaysSendMonday").checked = state.notifications.always_send_on_monday;
+      document.getElementById("onlyOnAlert").checked = state.notifications.send_email_only_on_alert;
+
+      renderAirlines();
+      renderRoutes();
+      updateDerivedUI();
+    }
+
+    function renderAirlines() {
+      const wrap = document.getElementById("airlinePills");
+      const all = Array.from(new Set([...PRESET_AIRLINES, ...state.campaigns.airlines]));
+      wrap.innerHTML = all.map(name => {
+        const active = state.campaigns.airlines.includes(name);
+        return `<button type="button" class="pill ${active ? "active" : ""}" data-airline="${escapeHtml(name)}">${escapeHtml(name)}</button>`;
+      }).join("");
+
+      wrap.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const name = btn.getAttribute("data-airline");
+          if (state.campaigns.airlines.includes(name)) {
+            state.campaigns.airlines = state.campaigns.airlines.filter(a => a !== name);
+          } else {
+            state.campaigns.airlines.push(name);
+          }
+          renderAirlines();
+          updateDerivedUI();
+        });
+      });
+    }
+
+    function renderRoutes() {
+      const domCount = state.routes.domestic.length;
+      const intCount = state.routes.international.length;
+      document.getElementById("tabDomestic").textContent = `Yurt İçi — Pazartesi (${domCount})`;
+      document.getElementById("tabInternational").textContent = `Yurt Dışı — Perşembe (${intCount})`;
+
+      const list = state.routes[activeTab];
+      const container = document.getElementById("routesList");
+
+      if (!list.length) {
+        container.innerHTML = `<div class="preview-box" style="text-align:center;color:var(--muted);">Bu grupta henüz rota yok. "+ Yeni Rota Ekle" ile başlayabilirsiniz.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((route, idx) => {
+        const dayPills = WEEKDAYS.map(w => {
+          const active = (route.outbound_weekdays || []).includes(w.key);
+          return `<button type="button" class="pill ${active ? "active" : ""}" data-idx="${idx}" data-day="${w.key}">${w.label}</button>`;
+        }).join("");
+        const weekdayHint = (route.outbound_weekdays || []).length
+          ? `Seçili çıkış günleri: ${route.outbound_weekdays.join(", ")}`
+          : "Hiçbiri seçili değil → Haftanın tüm günleri taranır";
+
+        return `
+          <div class="route-card ${route.enabled ? "" : "disabled"}">
+            <div class="route-top">
+              <div class="route-title">
+                <input type="checkbox" data-field="enabled" data-idx="${idx}" ${route.enabled ? "checked" : ""}>
+                <span>${escapeHtml(state.origin)} → ${escapeHtml(route.code || "???")} · ${escapeHtml(route.name || "Yeni Şehir")}</span>
+              </div>
+              <button type="button" class="btn btn-danger-outline btn-sm" data-delete="${idx}">Sil</button>
+            </div>
+            <div class="grid">
+              <div class="field">
+                <label>IATA Kodu</label>
+                <input type="text" maxlength="5" data-field="code" data-idx="${idx}" value="${escapeHtml(route.code)}" placeholder="VIE">
+              </div>
+              <div class="field">
+                <label>Şehir / Havalimanı Adı</label>
+                <input type="text" data-field="name" data-idx="${idx}" value="${escapeHtml(route.name)}" placeholder="Viyana">
+              </div>
+              <div class="field">
+                <label>Hedef Fiyat (Toplam G-D, ${escapeHtml(state.currency)})</label>
+                <input type="number" min="0" step="250" data-field="target_price_try" data-idx="${idx}" value="${Number(route.target_price_try || 0)}">
+              </div>
+              <div class="field">
+                <label>Kalış Süresi (Gün)</label>
+                <input type="number" min="1" max="60" data-field="round_trip_days" data-idx="${idx}" value="${Number(route.round_trip_days || 2)}">
+              </div>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <label>Gidiş Günü Filtresi</label>
+              <div class="pills">${dayPills}</div>
+              <span class="hint">${escapeHtml(weekdayHint)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("input[data-field]").forEach(el => {
+        el.addEventListener("input", e => {
+          const idx = Number(e.target.getAttribute("data-idx"));
+          const field = e.target.getAttribute("data-field");
+          const item = state.routes[activeTab][idx];
+          if (!item) return;
+          if (field === "enabled") {
+            item.enabled = e.target.checked;
+            renderRoutes();
+          } else if (field === "code") {
+            item.code = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+            e.target.value = item.code;
+          } else if (field === "name") {
+            item.name = e.target.value;
+          } else if (field === "target_price_try" || field === "round_trip_days") {
+            item[field] = Number(e.target.value || 0);
+          }
+          const titleSpan = e.target.closest(".route-card")?.querySelector(".route-title span");
+          if (titleSpan) {
+            titleSpan.textContent = `${state.origin} → ${item.code || "???"} · ${item.name || "Yeni Şehir"}`;
+          }
+          updateDerivedUI();
+        });
+      });
+
+      container.querySelectorAll("button[data-day]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-idx"));
+          const day = btn.getAttribute("data-day");
+          const item = state.routes[activeTab][idx];
+          if (!item) return;
+          if (!Array.isArray(item.outbound_weekdays)) item.outbound_weekdays = [];
+          if (item.outbound_weekdays.includes(day)) {
+            item.outbound_weekdays = item.outbound_weekdays.filter(d => d !== day);
+          } else {
+            item.outbound_weekdays.push(day);
+          }
+          renderRoutes();
+          updateDerivedUI();
+        });
+      });
+
+      container.querySelectorAll("button[data-delete]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-delete"));
+          const route = state.routes[activeTab][idx];
+          if (confirm(`"${route.code} - ${route.name}" rotasını silmek istediğinize emin misiniz?`)) {
+            state.routes[activeTab].splice(idx, 1);
+            renderRoutes();
+            updateDerivedUI();
+          }
+        });
+      });
+    }
+
+    function computeDateChunks(rangeStart, rangeEnd, chunkMonths) {
+      if (chunkMonths <= 0) return [[rangeStart, rangeEnd]];
+      const chunks = [];
+      let cursor = new Date(rangeStart);
+      while (cursor <= rangeEnd) {
+        let chunkEnd = addDays(addMonths(cursor, chunkMonths), -1);
+        if (chunkEnd > rangeEnd) chunkEnd = new Date(rangeEnd);
+        chunks.push([new Date(cursor), new Date(chunkEnd)]);
+        cursor = addDays(chunkEnd, 1);
+      }
+      return chunks;
+    }
+
+    function buildYamlString() {
+      if (typeof jsyaml === "undefined") {
+        return "# js-yaml CDN yüklenemedi";
+      }
+      const header = [
+        "# ucus-takip yapılandırma dosyası (panel.html tarafından oluşturuldu)",
+        "# Tüm hedef fiyatlar (target_price_try) toplam yolcu profili için gidiş-dönüş tutarıdır.",
+        ""
+      ].join("\n");
+      return header + jsyaml.dump(state, {
+        indent: 2,
+        lineWidth: 120,
+        noRefs: true,
+        quotingType: '"'
+      });
+    }
+
+    function updateDerivedUI() {
+      const paxLabel = `${state.passengers.adults}Y` + (state.passengers.children ? ` + ${state.passengers.children}Ç` : "");
+      document.getElementById("badgeOrigin").textContent = `Çıkış: ${state.origin}`;
+      document.getElementById("badgePax").textContent = paxLabel;
+
+      const rolling = Math.max(1, Number(state.search.rolling_months || 6));
+      const periodM = Math.max(1, Number(state.search.period_months || 3));
+      const chunkM = Math.max(1, Number(state.search.calendar_chunk_months || 6));
+      const topN = Math.max(1, Number(state.search.top_n || 5));
+      const maxSearches = Math.max(1, Number(state.api.max_searches_per_run || 10));
+      const leadDays = Math.max(0, Number(state.search.min_lead_days || 0));
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const rangeStart = addDays(today, leadDays);
+      const rangeEnd = addDays(addMonths(rangeStart, rolling), -1);
+
+      const apiChunks = computeDateChunks(rangeStart, rangeEnd, chunkM);
+      const reportPeriods = (periodM >= rolling)
+        ? [[rangeStart, rangeEnd]]
+        : computeDateChunks(rangeStart, rangeEnd, periodM);
+
+      const domEnabled = state.routes.domestic.filter(r => r.enabled).length;
+      const intEnabled = state.routes.international.filter(r => r.enabled).length;
+      const monSearches = domEnabled * apiChunks.length;
+      const thuSearches = intEnabled * apiChunks.length;
+      const monthlyEst = Math.round((monSearches + thuSearches) * 4.33);
+
+      document.getElementById("badgePeriods").textContent = `${reportPeriods.length} Dönem (${periodM} Ay) · Top ${topN}`;
+
+      const monEl = document.getElementById("statMonday");
+      monEl.textContent = `${monSearches} / ${maxSearches}`;
+      monEl.className = "stat-value " + (monSearches > maxSearches ? "over" : "ok");
+
+      const thuEl = document.getElementById("statThursday");
+      thuEl.textContent = `${thuSearches} / ${maxSearches}`;
+      thuEl.className = "stat-value " + (thuSearches > maxSearches ? "over" : "ok");
+
+      document.getElementById("statMonthly").textContent = `~${monthlyEst} arama`;
+      document.getElementById("statFlightsPerCity").textContent = `${reportPeriods.length * topN} uçuş (${reportPeriods.length}×${topN})`;
+
+      const chipsEl = document.getElementById("periodChips");
+      chipsEl.innerHTML = reportPeriods.map(([s, e], i) => {
+        const lbl = reportPeriods.length === 2
+          ? (i === 0 ? `1. Dönem (İlk ${periodM} Ay)` : `2. Dönem (Sonraki ${periodM} Ay)`)
+          : `${i + 1}. Dönem`;
+        return `<span class="period-chip">${lbl}: ${fmtTrDate(s)} → ${fmtTrDate(e)}</span>`;
+      }).join("");
+
+      const box = document.getElementById("quotaPreview");
+      const warn = document.getElementById("quotaWarning");
+      if (monSearches > maxSearches || thuSearches > maxSearches) {
+        box.classList.add("warn");
+        warn.style.display = "block";
+        warn.textContent = "Uyarı: En az bir çalıştırmanın arama sayısı kota frenini (max_searches_per_run) aşıyor! Kalan aramalar durdurulacaktır.";
+      } else {
+        box.classList.remove("warn");
+        warn.style.display = "none";
+      }
+
+      document.getElementById("yamlPreview").value = buildYamlString();
+    }
+
+    function bindGlobalInputs() {
+      const bind = (id, fn, evt = "input") => {
+        document.getElementById(id).addEventListener(evt, e => {
+          fn(e.target);
+          updateDerivedUI();
+        });
+      };
+
+      bind("origin", el => { state.origin = el.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); el.value = state.origin; renderRoutes(); });
+      bind("currency", el => { state.currency = el.value; renderRoutes(); }, "change");
+      bind("gl", el => { state.gl = el.value.toLowerCase(); });
+      bind("hl", el => { state.hl = el.value.toLowerCase(); });
+      bind("adults", el => { state.passengers.adults = Math.max(1, Number(el.value || 1)); });
+      bind("children", el => { state.passengers.children = Math.max(0, Number(el.value || 0)); });
+      bind("childAges", el => {
+        state.passengers.child_ages = el.value
+          .split(",")
+          .map(s => Number(s.trim()))
+          .filter(n => !Number.isNaN(n) && n >= 0 && n <= 17);
+      });
+      bind("travelClass", el => { state.passengers.travel_class = el.value; }, "change");
+
+      bind("rollingMonths", el => { state.search.rolling_months = Math.max(1, Number(el.value || 6)); });
+      bind("periodMonths", el => { state.search.period_months = Math.max(1, Number(el.value || 3)); });
+      bind("minLeadDays", el => { state.search.min_lead_days = Math.max(0, Number(el.value || 0)); });
+      bind("calendarChunkMonths", el => { state.search.calendar_chunk_months = Math.max(1, Number(el.value || 6)); });
+      bind("topN", el => { state.search.top_n = Math.max(1, Number(el.value || 5)); });
+      bind("maxSearches", el => { state.api.max_searches_per_run = Math.max(1, Number(el.value || 10)); });
+      bind("timeoutSeconds", el => { state.api.request_timeout_seconds = Math.max(5, Number(el.value || 25)); });
+      bind("nonstopOnly", el => { state.api.nonstop_only = el.checked; }, "change");
+
+      bind("campaignsEnabled", el => { state.campaigns.enabled = el.checked; }, "change");
+      bind("lookbackDays", el => { state.campaigns.lookback_days = Math.max(1, Number(el.value || 7)); });
+      bind("subjectPrefix", el => { state.notifications.subject_prefix = el.value; });
+      bind("alwaysSendMonday", el => { state.notifications.always_send_on_monday = el.checked; }, "change");
+      bind("onlyOnAlert", el => { state.notifications.send_email_only_on_alert = el.checked; }, "change");
+
+      document.getElementById("addAirlineBtn").addEventListener("click", () => {
+        const input = document.getElementById("newAirlineInput");
+        const val = input.value.trim();
+        if (!val) return;
+        if (!state.campaigns.airlines.includes(val)) {
+          state.campaigns.airlines.push(val);
+        }
+        input.value = "";
+        renderAirlines();
+        updateDerivedUI();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeTab = btn.getAttribute("data-tab");
+          renderRoutes();
+        });
+      });
+
+      document.getElementById("addRouteBtn").addEventListener("click", () => {
+        const isDom = activeTab === "domestic";
+        state.routes[activeTab].push({
+          code: "",
+          name: "",
+          enabled: true,
+          target_price_try: isDom ? 13000 : 35000,
+          round_trip_days: isDom ? 2 : 7,
+          outbound_weekdays: isDom ? ["friday"] : []
+        });
+        renderRoutes();
+        updateDerivedUI();
+      });
+
+      // Local Import
+      document.getElementById("importFile").addEventListener("change", async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (typeof jsyaml === "undefined") {
+          showToast("js-yaml yüklenemedi.", "error");
+          return;
+        }
+        try {
+          const text = await file.text();
+          const parsed = jsyaml.load(text);
+          state = normalizeConfig(parsed);
+          fillInputsFromState();
+          showToast(`"${escapeHtml(file.name)}" başarıyla içe aktarıldı.`, "success");
+        } catch (err) {
+          showToast("YAML okunamadı: " + escapeHtml(err.message), "error");
+        }
+        e.target.value = "";
+      });
+
+      // Local Download
+      document.getElementById("downloadBtn").addEventListener("click", () => {
+        const yamlText = buildYamlString();
+        const blob = new Blob([yamlText], { type: "text/yaml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "config.yaml";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("config.yaml indirildi.", "success");
+      });
+
+      // Copy YAML
+      document.getElementById("copyYamlBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(buildYamlString());
+          showToast("YAML panoya kopyalandı.", "success");
+        } catch {
+          showToast("Panoya kopyalama başarısız; önizleme kutusundan kopyalayabilirsiniz.", "error");
+        }
+      });
+
+      // GitHub Sync localStorage persistence
+      ["ghRepo", "ghBranch", "ghPath", "ghToken"].forEach(id => {
+        document.getElementById(id).addEventListener("input", saveGhSettings);
+      });
+
+      document.getElementById("ghClearBtn").addEventListener("click", () => {
+        localStorage.removeItem(LS_GH_KEY);
+        document.getElementById("ghRepo").value = "";
+        document.getElementById("ghBranch").value = "main";
+        document.getElementById("ghPath").value = "config.yaml";
+        document.getElementById("ghToken").value = "";
+        lastGithubSha = null;
+        document.getElementById("ghStatus").textContent = "GitHub bilgileri tarayıcıdan temizlendi.";
+        showToast("GitHub bilgileri localStorage'dan silindi.");
+      });
+
+      document.getElementById("ghPullBtn").addEventListener("click", pullFromGithub);
+      document.getElementById("ghPushBtn").addEventListener("click", pushToGithub);
+    }
+
+    function loadGhSettings() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LS_GH_KEY) || "{}");
+        document.getElementById("ghRepo").value = saved.repo || "";
+        document.getElementById("ghBranch").value = saved.branch || "main";
+        document.getElementById("ghPath").value = saved.path || "config.yaml";
+        document.getElementById("ghToken").value = saved.token || "";
+      } catch {
+        document.getElementById("ghBranch").value = "main";
+        document.getElementById("ghPath").value = "config.yaml";
+      }
+    }
+
+    function saveGhSettings() {
+      const payload = {
+        repo: document.getElementById("ghRepo").value.trim(),
+        branch: document.getElementById("ghBranch").value.trim() || "main",
+        path: document.getElementById("ghPath").value.trim() || "config.yaml",
+        token: document.getElementById("ghToken").value.trim()
+      };
+      localStorage.setItem(LS_GH_KEY, JSON.stringify(payload));
+      return payload;
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = "";
+      bytes.forEach(b => { binary += String.fromCharCode(b); });
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = b64.replace(/\s+/g, "");
+      const binary = atob(clean);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    function getGhCoords() {
+      const cfg = saveGhSettings();
+      if (!cfg.repo || !cfg.repo.includes("/")) {
+        throw new Error("Repo alanı 'kullanici/repo' formatında olmalıdır.");
+      }
+      if (!cfg.token) {
+        throw new Error("GitHub Personal Access Token (PAT) gereklidir.");
+      }
+      return cfg;
+    }
+
+    async function pullFromGithub() {
+      const statusEl = document.getElementById("ghStatus");
+      if (typeof jsyaml === "undefined") {
+        showToast("js-yaml CDN yüklenemedi.", "error");
+        return;
+      }
+      try {
+        const { repo, branch, path, token } = getGhCoords();
+        statusEl.textContent = "GitHub'dan çekiliyor...";
+        const url = `https://api.github.com/repos/${repo}/contents/${encodeURIComponent(path).replace(/%2F/g, "/")}?ref=${encodeURIComponent(branch)}`;
+        const resp = await fetch(url, {
+          method: "GET",
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+        if (!resp.ok) {
+          throw new Error(`GitHub API HTTP ${resp.status}`);
+        }
+        const data = await resp.json();
+        lastGithubSha = data.sha || null;
+        const decoded = base64ToUtf8(data.content || "");
+        state = normalizeConfig(jsyaml.load(decoded));
+        fillInputsFromState();
+        statusEl.textContent = `Başarılı: ${repo}/${path} (${branch}) yüklendi.`;
+        showToast("config.yaml GitHub'dan çekildi.", "success");
+      } catch (err) {
+        statusEl.textContent = "Hata: " + err.message;
+        showToast("GitHub çekme hatası: " + escapeHtml(err.message), "error");
+      }
+    }
+
+    async function pushToGithub() {
+      const statusEl = document.getElementById("ghStatus");
+      try {
+        const { repo, branch, path, token } = getGhCoords();
+        const encodedPath = encodeURIComponent(path).replace(/%2F/g, "/");
+        const baseUrl = `https://api.github.com/repos/${repo}/contents/${encodedPath}`;
+        const headers = {
+          "Authorization": `Bearer ${token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
+        };
+
+        statusEl.textContent = "Dosya durumu kontrol ediliyor...";
+        let sha = lastGithubSha;
+        const getResp = await fetch(`${baseUrl}?ref=${encodeURIComponent(branch)}`, {
+          method: "GET",
+          headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+        });
+        if (getResp.ok) {
+          const existing = await getResp.json();
+          sha = existing.sha || sha;
+        }
+
+        statusEl.textContent = "GitHub'a commit gönderiliyor...";
+        const body = {
+          message: "chore: update config.yaml via panel.html",
+          content: utf8ToBase64(buildYamlString()),
+          branch: branch
+        };
+        if (sha) body.sha = sha;
+
+        const putResp = await fetch(baseUrl, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify(body)
+        });
+        if (!putResp.ok) {
+          const errData = await putResp.json().catch(() => ({}));
+          throw new Error(errData.message || `GitHub API HTTP ${putResp.status}`);
+        }
+        const res = await putResp.json();
+        lastGithubSha = res.content?.sha || sha;
+        const commitUrl = res.commit?.html_url || `https://github.com/${repo}`;
+        statusEl.innerHTML = `Commit başarılı! <a href="${escapeHtml(commitUrl)}" target="_blank" rel="noopener">Commit'i görüntüle →</a>`;
+        showToast(`config.yaml kaydedildi! <a href="${escapeHtml(commitUrl)}" target="_blank" rel="noopener">Görüntüle</a>`, "success");
+      } catch (err) {
+        statusEl.textContent = "Hata: " + err.message;
+        showToast("GitHub kaydetme hatası: " + escapeHtml(err.message), "error");
+      }
+    }
+
+    // Başlatma
+    if (typeof jsyaml === "undefined") {
+      document.getElementById("cdnAlert").classList.add("show");
+    }
+    loadGhSettings();
+    bindGlobalInputs();
+    fillInputsFromState();
+  </script>
+</body>
+</html>

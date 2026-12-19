@@ -1,0 +1,102 @@
+# ==============================================================================
+# Uçak Bileti Fiyat Takip ve Kampanya İzleme Sistemi (ucus-takip)
+# ==============================================================================
+# Not: Tüm hedef fiyatlar (target_price_try) toplam yolcu profili için
+# (varsayılan: 2 yetişkin + 1 çocuk = 3 kişi) GİDİŞ-DÖNÜŞ toplam tutarıdır.
+# Fiyatlar çalıştırma tarihinden itibaren dinamik 6 aylık dönemde taranır ve
+# her şehir için en ucuz 5 tarih aralığı raporlanır.
+
+origin: "SAW"
+currency: "TRY"
+gl: "tr"
+hl: "tr"
+
+# Yolcu profili
+passengers:
+  adults: 2
+  children: 1
+  child_ages:
+    - 11
+  travel_class: "economy" # economy | premium_economy | business | first
+
+# Dinamik takvim arama ayarları (SerpApi google_flights_calendar)
+search:
+  engine: "google_flights_calendar"
+  rolling_months: 6         # Çalıştırma tarihinden itibaren kaç ay ileri taranacak
+  period_months: 3          # Her şehir için rapor dönem uzunluğu (3 -> İlk 3 Ay en ucuz 5 + Sonraki 3 Ay en ucuz 5; 0 ek API kredisi)
+  min_lead_days: 3          # Bugünden en az kaç gün sonrası dahil edilsin
+  calendar_chunk_months: 6  # Google kırpma yaparsa 2 veya 3'e düşürülebilir
+  top_n: 5                  # Her şehir ve dönem için gösterilecek en ucuz tarih sayısı
+
+# SerpApi kota ve istek ayarları
+api:
+  max_searches_per_run: 10  # Güvenlik freni: tek çalıştırmada en fazla 10 arama
+  request_timeout_seconds: 25
+  nonstop_only: false       # true ise yalnızca aktarmasız uçuşları filtreler
+
+# Havayolu kampanya tarama ayarları
+campaigns:
+  enabled: true
+  lookback_days: 7          # Son 7 gündeki kampanyaları tara
+  airlines:
+    - "THY"
+    - "Pegasus"
+    - "AJet"
+
+# E-posta bildirim kuralları
+notifications:
+  send_email_only_on_alert: false # true ise fırsat/yeni kampanya yoksa Perşembe günü e-posta göndermez
+  always_send_on_monday: true     # Pazartesi günleri haftalık özet her koşulda gönderilir
+  subject_prefix: "Uçuş Takip Raporu"
+
+# Takip edilecek gidiş-dönüş rotalar
+# Pazartesi çalıştırması: domestic  (Cuma gidiş -> Pazar dönüş, 2 gün)
+# Perşembe çalıştırması: international (1 haftalık gidiş-dönüş, 7 gün)
+# (6 aylık tek parça: çalıştırma başı 3 arama -> aylık ~25 arama)
+routes:
+  domestic:
+    - code: "COV"
+      name: "Çukurova / Adana"
+      enabled: true
+      target_price_try: 12000 # 3 kişi gidiş-dönüş toplam (yer tutucu)
+      round_trip_days: 2
+      outbound_weekdays:
+        - "friday"
+
+    - code: "DIY"
+      name: "Diyarbakır"
+      enabled: true
+      target_price_try: 13500 # 3 kişi gidiş-dönüş toplam (yer tutucu)
+      round_trip_days: 2
+      outbound_weekdays:
+        - "friday"
+
+    - code: "GZT"
+      name: "Gaziantep"
+      enabled: true
+      target_price_try: 13000 # 3 kişi gidiş-dönüş toplam (yer tutucu)
+      round_trip_days: 2
+      outbound_weekdays:
+        - "friday"
+
+  international:
+    - code: "VIE"
+      name: "Viyana"
+      enabled: true
+      target_price_try: 32000 # 3 kişi gidiş-dönüş toplam (yer tutucu)
+      round_trip_days: 7
+      outbound_weekdays: []
+
+    - code: "BER"
+      name: "Berlin"
+      enabled: true
+      target_price_try: 35000 # 3 kişi gidiş-dönüş toplam (yer tutucu)
+      round_trip_days: 7
+      outbound_weekdays: []
+
+    - code: "PRG"
+      name: "Prag"
+      enabled: true
+      target_price_try: 34000 # 3 kişi gidiş-dönüş toplam (yer tutucu)
+      round_trip_days: 7
+      outbound_weekdays: []
