@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-21T16:26:41+03:00",
+  "last_updated": "2026-12-24T15:42:23+03:00",
   "prices": {
     "SAW-COV_2026-12-25_2026-12-27": 8394,
     "SAW-COV_2027-01-08_2027-01-10": 9039,
@@ -25,23 +25,23 @@
     "SAW-VIE_2027-01-14_2027-01-21": 17943,
     "SAW-VIE_2027-01-19_2027-01-26": 17943,
     "SAW-VIE_2027-02-01_2027-02-08": 17943,
-    "SAW-VIE_2027-02-02_2027-02-09": 17943,
+    "SAW-VIE_2027-02-02_2027-02-09": 18479,
     "SAW-VIE_2027-03-23_2027-03-30": 17943,
-    "SAW-VIE_2027-04-06_2027-04-13": 17943,
-    "SAW-VIE_2027-04-07_2027-04-14": 17943,
-    "SAW-VIE_2027-04-08_2027-04-15": 17943,
-    "SAW-VIE_2027-04-13_2027-04-20": 17943,
+    "SAW-VIE_2027-04-06_2027-04-13": 18479,
+    "SAW-VIE_2027-04-07_2027-04-14": 18479,
+    "SAW-VIE_2027-04-08_2027-04-15": 18479,
+    "SAW-VIE_2027-04-13_2027-04-20": 18479,
     "SAW-BER_2027-01-13_2027-01-20": 17557,
-    "SAW-BER_2027-01-16_2027-01-23": 17557,
+    "SAW-BER_2027-01-16_2027-01-23": 18279,
     "SAW-BER_2027-01-17_2027-01-24": 17557,
-    "SAW-BER_2027-01-18_2027-01-25": 17557,
-    "SAW-BER_2027-01-19_2027-01-26": 17557,
+    "SAW-BER_2027-01-18_2027-01-25": 18279,
+    "SAW-BER_2027-01-19_2027-01-26": 18279,
     "SAW-BER_2027-03-23_2027-03-30": 17557,
     "SAW-BER_2027-03-24_2027-03-31": 17557,
     "SAW-BER_2027-03-25_2027-04-01": 17557,
     "SAW-BER_2027-03-26_2027-04-02": 17557,
     "SAW-BER_2027-03-27_2027-04-03": 17557,
-    "SAW-PRG_2027-01-15_2027-01-22": 17762,
+    "SAW-PRG_2027-01-15_2027-01-22": 18739,
     "SAW-PRG_2027-02-05_2027-02-12": 17762,
     "SAW-PRG_2027-02-06_2027-02-13": 17762,
     "SAW-PRG_2027-02-12_2027-02-19": 17762,
@@ -61,7 +61,28 @@
     "SAW-GZT_2027-06-04_2027-06-06": 15972,
     "SAW-GZT_2027-04-16_2027-04-18": 16961,
     "SAW-GZT_2027-06-18_2027-06-20": 17262,
-    "SAW-GZT_2027-04-09_2027-04-11": 17915
+    "SAW-GZT_2027-04-09_2027-04-11": 17915,
+    "SAW-VIE_2026-12-28_2027-01-04": 18479,
+    "SAW-VIE_2026-12-29_2027-01-05": 18479,
+    "SAW-VIE_2026-12-30_2027-01-06": 18479,
+    "SAW-VIE_2026-12-31_2027-01-07": 18479,
+    "SAW-VIE_2027-05-31_2027-06-07": 18471,
+    "SAW-BER_2027-01-26_2027-02-02": 18279,
+    "SAW-BER_2027-01-31_2027-02-07": 18279,
+    "SAW-BER_2027-06-02_2027-06-09": 18279,
+    "SAW-BER_2027-06-03_2027-06-10": 18279,
+    "SAW-BER_2027-06-08_2027-06-15": 18279,
+    "SAW-BER_2027-06-09_2027-06-16": 18279,
+    "SAW-BER_2027-06-10_2027-06-17": 18279,
+    "SAW-PRG_2026-12-29_2027-01-05": 18739,
+    "SAW-PRG_2027-01-13_2027-01-20": 18990,
+    "SAW-PRG_2027-01-14_2027-01-21": 19257,
+    "SAW-PRG_2026-12-28_2027-01-04": 20060,
+    "SAW-PRG_2027-05-28_2027-06-04": 20324,
+    "SAW-PRG_2027-06-01_2027-06-08": 20324,
+    "SAW-PRG_2027-06-08_2027-06-15": 20324,
+    "SAW-PRG_2027-06-09_2027-06-16": 20538,
+    "SAW-PRG_2027-05-19_2027-05-26": 21006
   },
   "seen_campaigns": {
     "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBUZzlQd2x4QTF4Q28zLWY0LWFKWWxCanZiZkVlQXdITmc3M0xkS0lTVzFtQV9hUjVnLWJVSU5qcGtKWXNFRHVZRUFDUWpGeVFoeTY5TVFaMXVHbldZV2JTNUk2cjI3QQ": {
@@ -198,6 +219,31 @@
       "airline": "THY",
       "title": "Ankara'dan uçacaklar dikkat! THY'nin indirimli bilet fırsatlarında hangi tarihler geçerli? - Yeni Ankara",
       "first_seen": "2026-12-21"
+    },
+    "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQRDd1TklYOUhKMnlxVGlFcUtiLWgyMGhaVDBIVDUyTHB2T1l2TVphRDlhbnZpVHBwa21LTmQ2VmN4ZDVuMWVlT1IweWxKRURfMEgyWC1OYThwZGFUa0JycTJqVy1kd0s4X1FPeDhOOVdkZlRmNWZBZW50NmpqSUZDT2liNm1YSThhRloyVWZuUy0tZ1owY24zeDBtd0hHd0FxTjBIN0pkQnFfOFc5cGd0dGVZYWJVTjlwNWNTQjRSZ2NSakRSeFR3SEdITFBxX2lIWHFzWW1mMERiZw": {
+      "airline": "THY",
+      "title": "AJet ve THY'den Yeni Uçak Bileti Kampanyası! 11 Euro'dan Başlayan Uçuşlar, Hangi Ülkelere Gidilebilir? - Doğayı Dinle",
+      "first_seen": "2026-12-24"
+    },
+    "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPM1YzQkRvajJnYU1XMG5QWUtyOFZSSlowVGNSWFJOaGRHSklJLWlkc1NPeHZXNnc5bnpyWE42MW1kTzdZTjViZlZvamtLLUhFajNoN3hQczIzaHBETVJTcC1ocW1OWm5MSXJmdFZzS0dtb0RUbUxOc3d3aHZFVUhHamwwNlA1aUZib0JtaXZFWVFoS2hzSFhtVXNucjZyWC1uQ2w1dllTRFRLNlBxdjhRSVlQYWU2bTA4STVZLVhsRW5PVFR6Z3pQLVdRS0pVQWMxUWc": {
+      "airline": "THY",
+      "title": "Türk Hava Yolları'ndan Malta dahil seçili hatlarda yüzde 30 mil indirimi; biletleme 28 Aralık'ta bitiyor - Malta Haber",
+      "first_seen": "2026-12-24"
+    },
+    "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPOV8wb1JfWnhJb0dKZl9HTk4zUm1ZZ1VwVGV6UGZlQUFaT0NFTjlKTllVQVJrRGhCWDRaTnRGamwxY1gxekl4Y2pFWENsSkdRZ1prZmN1em1mbVJKcTZzSGsyN2xIWEs2b3ppSU9kV2sxLWVLMDJUNW1tdFdmLVJocjgycFNzcDU5RzNxSW9nSXE0MFFodGpmdE82QkgxZFJObXFvYU5aWUhSSWJ1QVJPdE1sZTlyRDdEWGZUNktCT053T0Q3V1k1ZnNnMUhmcm5ScmlqTm0xYmtITnZhUS10N3NfemVpMFprSHIxUTdXS3YyRUdNQXpDQTRnVQ": {
+      "airline": "AJet",
+      "title": "AJET BİLETLERİ İNDİRİM KAMPANYASI | 11 Euro'ya indirimli yurt dışı Ajet bileti nasıl alınır, hangi uçuşlarda, ne zaman geçerli? - Milliyet",
+      "first_seen": "2026-12-24"
+    },
+    "https://news.google.com/rss/articles/CBMivAFBVV95cUxNcmFuLUpUZWNqSW9oWnVURlNteFY1SXR3NmNXVXFuVDNHTVBxLUk0dmhTQ29uUUJsVmZ0cE9zUFZ2RU45YTBJMVhnZ25DR1IydUxjQURTZGNNUnRTa1pRY3RsU0NHUzdJYlR0TzM4YS1ETjlhYUQyUVFqandLLThDdmFCMEY4Q1JDSnJiZ0t1enlfenNraThKMjQtUjgxRXp3RjU3ZS1tMzl1aE4xOFlrai1qb0wwUzhKbnJ3aw": {
+      "airline": "AJet",
+      "title": "Ajet yurt dışı ucuz bilet kampanyası hangi tarihte bitiyor ve hangi ülkelerde geçerli olacak? - Habertürk",
+      "first_seen": "2026-12-24"
+    },
+    "https://news.google.com/rss/articles/CBMilAFBVV95cUxPTS1OR2Y3WXFva1VjZ3pOMmZsTjV0V2pZWnNmR0p4OUM2NEFSTXktNExzM05sWGVXQ1VCdGRDOWdhVm1zNEZTR0I1WDRqYmNSM1kzU1IzOUc3bm44NndRYWY4d1NtV2JGMEhJdEZCRnU5cXh1cVlYRGFCSUF0dlAtaXhWdUVKTzUxdXR6VWp1S0trNlRi": {
+      "airline": "AJet",
+      "title": "AJet’ten dev kampanya! 11 avroya yurt dışı fırsatı - Saray Medya",
+      "first_seen": "2026-12-24"
     }
   }
 }
