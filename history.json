@@ -1,26 +1,26 @@
 {
-  "last_updated": "2026-12-24T15:42:23+03:00",
+  "last_updated": "2026-12-28T17:44:27+03:00",
   "prices": {
     "SAW-COV_2026-12-25_2026-12-27": 8394,
-    "SAW-COV_2027-01-08_2027-01-10": 9039,
-    "SAW-COV_2027-01-15_2027-01-17": 10444,
-    "SAW-COV_2027-02-19_2027-02-21": 10892,
-    "SAW-COV_2027-02-26_2027-02-28": 11628,
-    "SAW-COV_2027-04-16_2027-04-18": 16320,
-    "SAW-COV_2027-06-18_2027-06-20": 17199,
-    "SAW-COV_2027-04-23_2027-04-25": 17245,
-    "SAW-COV_2027-06-11_2027-06-13": 17312,
+    "SAW-COV_2027-01-08_2027-01-10": 8406,
+    "SAW-COV_2027-01-15_2027-01-17": 8412,
+    "SAW-COV_2027-02-19_2027-02-21": 10303,
+    "SAW-COV_2027-02-26_2027-02-28": 11544,
+    "SAW-COV_2027-04-16_2027-04-18": 15464,
+    "SAW-COV_2027-06-18_2027-06-20": 17529,
+    "SAW-COV_2027-04-23_2027-04-25": 17622,
+    "SAW-COV_2027-06-11_2027-06-13": 17746,
     "SAW-COV_2027-04-02_2027-04-04": 17650,
     "SAW-DIY_2026-12-25_2026-12-27": 10769,
-    "SAW-DIY_2027-02-12_2027-02-14": 12171,
-    "SAW-DIY_2027-02-19_2027-02-21": 12245,
-    "SAW-DIY_2027-02-26_2027-02-28": 13166,
-    "SAW-DIY_2027-01-08_2027-01-10": 14149,
-    "SAW-DIY_2027-06-11_2027-06-13": 17512,
-    "SAW-DIY_2027-04-16_2027-04-18": 17954,
-    "SAW-DIY_2027-05-07_2027-05-09": 18010,
-    "SAW-DIY_2027-04-09_2027-04-11": 19308,
-    "SAW-DIY_2027-06-04_2027-06-06": 21333,
+    "SAW-DIY_2027-02-12_2027-02-14": 12022,
+    "SAW-DIY_2027-02-19_2027-02-21": 12107,
+    "SAW-DIY_2027-02-26_2027-02-28": 12444,
+    "SAW-DIY_2027-01-08_2027-01-10": 12900,
+    "SAW-DIY_2027-06-11_2027-06-13": 18048,
+    "SAW-DIY_2027-04-16_2027-04-18": 17991,
+    "SAW-DIY_2027-05-07_2027-05-09": 18012,
+    "SAW-DIY_2027-04-09_2027-04-11": 19310,
+    "SAW-DIY_2027-06-04_2027-06-06": 21124,
     "SAW-VIE_2027-01-13_2027-01-20": 17943,
     "SAW-VIE_2027-01-14_2027-01-21": 17943,
     "SAW-VIE_2027-01-19_2027-01-26": 17943,
@@ -51,17 +51,17 @@
     "SAW-PRG_2027-03-27_2027-04-03": 18024,
     "SAW-PRG_2027-03-31_2027-04-07": 18024,
     "SAW-PRG_2027-04-13_2027-04-20": 18024,
-    "SAW-DIY_2027-01-15_2027-01-17": 13626,
+    "SAW-DIY_2027-01-15_2027-01-17": 12009,
     "SAW-GZT_2026-12-25_2026-12-27": 10392,
-    "SAW-GZT_2027-02-12_2027-02-14": 11996,
-    "SAW-GZT_2027-02-19_2027-02-21": 12485,
-    "SAW-GZT_2027-01-08_2027-01-10": 12600,
-    "SAW-GZT_2027-02-26_2027-02-28": 12669,
-    "SAW-GZT_2027-06-11_2027-06-13": 15030,
-    "SAW-GZT_2027-06-04_2027-06-06": 15972,
-    "SAW-GZT_2027-04-16_2027-04-18": 16961,
-    "SAW-GZT_2027-06-18_2027-06-20": 17262,
-    "SAW-GZT_2027-04-09_2027-04-11": 17915,
+    "SAW-GZT_2027-02-12_2027-02-14": 12594,
+    "SAW-GZT_2027-02-19_2027-02-21": 12594,
+    "SAW-GZT_2027-01-08_2027-01-10": 10194,
+    "SAW-GZT_2027-02-26_2027-02-28": 12594,
+    "SAW-GZT_2027-06-11_2027-06-13": 15320,
+    "SAW-GZT_2027-06-04_2027-06-06": 15975,
+    "SAW-GZT_2027-04-16_2027-04-18": 17799,
+    "SAW-GZT_2027-06-18_2027-06-20": 17338,
+    "SAW-GZT_2027-04-09_2027-04-11": 17230,
     "SAW-VIE_2026-12-28_2027-01-04": 18479,
     "SAW-VIE_2026-12-29_2027-01-05": 18479,
     "SAW-VIE_2026-12-30_2027-01-06": 18479,
@@ -82,7 +82,10 @@
     "SAW-PRG_2027-06-01_2027-06-08": 20324,
     "SAW-PRG_2027-06-08_2027-06-15": 20324,
     "SAW-PRG_2027-06-09_2027-06-16": 20538,
-    "SAW-PRG_2027-05-19_2027-05-26": 21006
+    "SAW-PRG_2027-05-19_2027-05-26": 21006,
+    "SAW-COV_2027-02-12_2027-02-14": 11307,
+    "SAW-COV_2027-04-30_2027-05-02": 17646,
+    "SAW-GZT_2027-01-15_2027-01-17": 13494
   },
   "seen_campaigns": {
     "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBUZzlQd2x4QTF4Q28zLWY0LWFKWWxCanZiZkVlQXdITmc3M0xkS0lTVzFtQV9hUjVnLWJVSU5qcGtKWXNFRHVZRUFDUWpGeVFoeTY5TVFaMXVHbldZV2JTNUk2cjI3QQ": {
@@ -244,6 +247,36 @@
       "airline": "AJet",
       "title": "AJet’ten dev kampanya! 11 avroya yurt dışı fırsatı - Saray Medya",
       "first_seen": "2026-12-24"
+    },
+    "https://news.google.com/rss/articles/CBMixAFBVV95cUxQN2NCejZFYXdjb09Hd3NNbWZGeEdTU1FMSTBIZ0JXQWYwcUR1S083dWdsMjg1WlRlZktFS1A5eEFodDFNNVAtV1FteGFXZlp3djRMbE9STzg1MmxGcHBqZFVoS0NNMkwxQjlRVGo5V3JrVER1ODRfN1BodUdpUjl4TlJXQnBXVnlFNEZ3LW9vU3dXUTE1Vmx5MmdqRVZqX0c5NVY1TXEzUzViZlhqS1BSS2M3RFI1QVdYbGpjMUFmLURlY09v0gHHAUFVX3lxTE52TWFHb2RaUmdyRFZTRGNkVXlkekN6cjB5bXZxbjdRUjU5SHo5ZlhvSERTN0J6R1NHNlpjdVJPMllPT3h4YU9oUjNCajExTUd0dkczMWdKQWJfMVp1bmdoYTVobEZUS3JBYTVXRkpDZy04M1FUWUxHTnVSYmlkd2dET0hBVlM4RndadnlTUFQwXzZ0Wm92YWMwTFAwSHJzMWgzeDZjWEI5RXpLTGt2UVJscDFpbGxfanVxNDFFckg0ZFo1cm1MTms": {
+      "airline": "THY",
+      "title": "THY'den yeni yıl öncesi uçak bileti kampanyası! 1.199 TL'den başlıyor, son tarih açıklandı - Sabah",
+      "first_seen": "2026-12-28"
+    },
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSzVoenpwblZHRTRBUm82dDR1Mm5CZlA1am5PYktMcFViaXp4YXlpZXU0amFiNzRPVEhINTdzbFJKaDBzWDE3eGZjLUQyc1dyTGpNWFVQOFBRR3R6V0p3dVVKaDZOc19JM0ZfcE0yREtxUXRYWWQwYkVkSTRzUWl3LUtlUHMzZjZMcTIxaA": {
+      "airline": "THY",
+      "title": "THY'den avantajlı bilet kampanyası - TRT Haber",
+      "first_seen": "2026-12-28"
+    },
+    "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdllkQllYUnJwZDZYWEFweFc3N0hlcnBISUlVOGZ4MlVzclVWRENnWHZYVXlVR1dmSlBGN3k5NWJJUm5ZOHlySDd1dmNNREdmeE9MdW93WjhzVnJMdEZ0Z0NIcVkyNW5OcnhHSTNrWlY1Vy1ZNmV0UHZZU2tSOHlfWTFfdmVucVQxWG14VUxwOWhoXzlhM0E": {
+      "airline": "THY",
+      "title": "Türk Hava Yolları, indirimli bilet kampanyasını duyurdu! - Antalya Hürses",
+      "first_seen": "2026-12-28"
+    },
+    "https://news.google.com/rss/articles/CBMipAFBVV95cUxNWXBzbHVXUjJGZmIwdTZURjFBQmFDTlltcU5FOEZKb2VleWNuMFZuejVOM2prXzRWaUlxYzg1d3duZkVQem9wazVWMHNuY1h6WFo2bXNSSW4zYnFmZlNRX1A0c25HLW9MNlh6dkcwN1hiYTItak9xZHJwYzFmSnNueTE5Tk13bjY0OU9seHZfRVd3Y1ZoUFVxelRPY2FYR1NYSEtVaQ": {
+      "airline": "THY",
+      "title": "THY’den KKTC uçuşlarına yıl sonu kampanyası! 1199 TL’den başlayan biletler satışta - Takvim",
+      "first_seen": "2026-12-28"
+    },
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxOYUw5RzlFYmVvY29RQ3g4d1Z1aEZOUlZmdzNqU2xVOEh5azNNem91QTJ1S3Vodko0ZXFwR2pkcEhDVzBETFY5RVdSOUlQc0UwdGtJZUlGcmRFOVA5NkdyblFaQ3c2ejhQaHY3UEkzQWlFMWh3WklTc0hWMnpxRjZ3UmZ6dUk4SG5TX0R5aQ": {
+      "airline": "AJet",
+      "title": "AJet'ten 606 liraya yurt dışı bilet kampanyası - NTV Haber",
+      "first_seen": "2026-12-28"
+    },
+    "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdWpvcVN5anFxWmFDS29VU0J4TzhzcVVwSjVrY1Jud2E0VWZycHBfeGktTUVpTVRSVjE2S2FJLTJ5TFdJOUs0QkFvcFNzaTM4eXV0X0lJQkdQS2FKdW1CbTVRM1VKbVFKT3QzY21hdUxlR2lOd0pqR19kY1JHaTRNY0xielBNT1hmc3dsQWhQRUdxVTBWM0E": {
+      "airline": "AJet",
+      "title": "AJet'ten yurt dışı uçuşlarda indirimli bilet kampanyası - BirGün Gazetesi",
+      "first_seen": "2026-12-28"
     }
   }
 }
