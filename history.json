@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-28T17:44:27+03:00",
+  "last_updated": "2026-12-31T16:21:09+03:00",
   "prices": {
     "SAW-COV_2026-12-25_2026-12-27": 8394,
     "SAW-COV_2027-01-08_2027-01-10": 8406,
@@ -24,24 +24,24 @@
     "SAW-VIE_2027-01-13_2027-01-20": 17943,
     "SAW-VIE_2027-01-14_2027-01-21": 17943,
     "SAW-VIE_2027-01-19_2027-01-26": 17943,
-    "SAW-VIE_2027-02-01_2027-02-08": 17943,
-    "SAW-VIE_2027-02-02_2027-02-09": 18479,
+    "SAW-VIE_2027-02-01_2027-02-08": 18193,
+    "SAW-VIE_2027-02-02_2027-02-09": 18193,
     "SAW-VIE_2027-03-23_2027-03-30": 17943,
     "SAW-VIE_2027-04-06_2027-04-13": 18479,
-    "SAW-VIE_2027-04-07_2027-04-14": 18479,
-    "SAW-VIE_2027-04-08_2027-04-15": 18479,
-    "SAW-VIE_2027-04-13_2027-04-20": 18479,
+    "SAW-VIE_2027-04-07_2027-04-14": 18193,
+    "SAW-VIE_2027-04-08_2027-04-15": 18193,
+    "SAW-VIE_2027-04-13_2027-04-20": 18193,
     "SAW-BER_2027-01-13_2027-01-20": 17557,
-    "SAW-BER_2027-01-16_2027-01-23": 18279,
-    "SAW-BER_2027-01-17_2027-01-24": 17557,
-    "SAW-BER_2027-01-18_2027-01-25": 18279,
-    "SAW-BER_2027-01-19_2027-01-26": 18279,
+    "SAW-BER_2027-01-16_2027-01-23": 17827,
+    "SAW-BER_2027-01-17_2027-01-24": 17827,
+    "SAW-BER_2027-01-18_2027-01-25": 17827,
+    "SAW-BER_2027-01-19_2027-01-26": 17827,
     "SAW-BER_2027-03-23_2027-03-30": 17557,
     "SAW-BER_2027-03-24_2027-03-31": 17557,
     "SAW-BER_2027-03-25_2027-04-01": 17557,
     "SAW-BER_2027-03-26_2027-04-02": 17557,
     "SAW-BER_2027-03-27_2027-04-03": 17557,
-    "SAW-PRG_2027-01-15_2027-01-22": 18739,
+    "SAW-PRG_2027-01-15_2027-01-22": 18773,
     "SAW-PRG_2027-02-05_2027-02-12": 17762,
     "SAW-PRG_2027-02-06_2027-02-13": 17762,
     "SAW-PRG_2027-02-12_2027-02-19": 17762,
@@ -66,26 +66,36 @@
     "SAW-VIE_2026-12-29_2027-01-05": 18479,
     "SAW-VIE_2026-12-30_2027-01-06": 18479,
     "SAW-VIE_2026-12-31_2027-01-07": 18479,
-    "SAW-VIE_2027-05-31_2027-06-07": 18471,
+    "SAW-VIE_2027-05-31_2027-06-07": 18450,
     "SAW-BER_2027-01-26_2027-02-02": 18279,
     "SAW-BER_2027-01-31_2027-02-07": 18279,
-    "SAW-BER_2027-06-02_2027-06-09": 18279,
-    "SAW-BER_2027-06-03_2027-06-10": 18279,
+    "SAW-BER_2027-06-02_2027-06-09": 17827,
+    "SAW-BER_2027-06-03_2027-06-10": 17827,
     "SAW-BER_2027-06-08_2027-06-15": 18279,
-    "SAW-BER_2027-06-09_2027-06-16": 18279,
-    "SAW-BER_2027-06-10_2027-06-17": 18279,
+    "SAW-BER_2027-06-09_2027-06-16": 17827,
+    "SAW-BER_2027-06-10_2027-06-17": 17827,
     "SAW-PRG_2026-12-29_2027-01-05": 18739,
     "SAW-PRG_2027-01-13_2027-01-20": 18990,
-    "SAW-PRG_2027-01-14_2027-01-21": 19257,
+    "SAW-PRG_2027-01-14_2027-01-21": 19023,
     "SAW-PRG_2026-12-28_2027-01-04": 20060,
-    "SAW-PRG_2027-05-28_2027-06-04": 20324,
-    "SAW-PRG_2027-06-01_2027-06-08": 20324,
-    "SAW-PRG_2027-06-08_2027-06-15": 20324,
-    "SAW-PRG_2027-06-09_2027-06-16": 20538,
+    "SAW-PRG_2027-05-28_2027-06-04": 20360,
+    "SAW-PRG_2027-06-01_2027-06-08": 20360,
+    "SAW-PRG_2027-06-08_2027-06-15": 20360,
+    "SAW-PRG_2027-06-09_2027-06-16": 20799,
     "SAW-PRG_2027-05-19_2027-05-26": 21006,
     "SAW-COV_2027-02-12_2027-02-14": 11307,
     "SAW-COV_2027-04-30_2027-05-02": 17646,
-    "SAW-GZT_2027-01-15_2027-01-17": 13494
+    "SAW-GZT_2027-01-15_2027-01-17": 13494,
+    "SAW-VIE_2027-01-18_2027-01-25": 18193,
+    "SAW-VIE_2027-02-03_2027-02-10": 18193,
+    "SAW-VIE_2027-02-04_2027-02-11": 18193,
+    "SAW-VIE_2027-06-10_2027-06-17": 18193,
+    "SAW-BER_2027-01-20_2027-01-27": 17827,
+    "SAW-BER_2027-04-14_2027-04-21": 17827,
+    "SAW-PRG_2027-01-16_2027-01-23": 18773,
+    "SAW-PRG_2027-01-21_2027-01-28": 18773,
+    "SAW-PRG_2027-01-19_2027-01-26": 19023,
+    "SAW-PRG_2027-05-21_2027-05-28": 21357
   },
   "seen_campaigns": {
     "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBUZzlQd2x4QTF4Q28zLWY0LWFKWWxCanZiZkVlQXdITmc3M0xkS0lTVzFtQV9hUjVnLWJVSU5qcGtKWXNFRHVZRUFDUWpGeVFoeTY5TVFaMXVHbldZV2JTNUk2cjI3QQ": {
@@ -277,6 +287,36 @@
       "airline": "AJet",
       "title": "AJet'ten yurt dışı uçuşlarda indirimli bilet kampanyası - BirGün Gazetesi",
       "first_seen": "2026-12-28"
+    },
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcTVZNG1iOHhKbFV6aEJUeGhXVGtzVml1bGViYzJyR21FbUpnaUxYejBwS0tOMUxnUloxVmVRT1lNZnhCSlZYVThOdUI4WVIwc013VXJlWjN0aDRER1dqb2NnQ21ISjJyZU1hN3pHMGZab2RkWTVYR0M3XzdwbWJvMnFidmFLNWE1elBYUw": {
+      "airline": "THY",
+      "title": "THY'den 1199 TL'ye indirimli uçak bileti kampanyası - Turizm Güncel",
+      "first_seen": "2026-12-31"
+    },
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPYjNsOVJENVppWTRrUGNXX0V0V2kzUjJ5c1BKalUtcU5uUHhQQ3VveFg3cndLVFBSOFoyOFJyRXprOFNKcjh4YnJ6dk5kbHYxdmFqX3VrTUJuLUw3b0VMZmhLSkFzV2VzdUtTaU9FT1VSdzloY0twQ3I5d1h2T0UybE5NOGJ6YnB4RnpzYjV3MzFNOGJHM2xDY01yR2xlZlpFb3lxWEkxNDl2Z9IBpwFBVV95cUxQbnNYTXNOZDl1Q3ZhYVVlV05UdXpURHVBbm9hV2t3SkZaVEdWcnl3MkpxZ2lNOWkzRVNiTU1tY0JXZGRBX1FKSjh5ekhyMEZiZmpWOW9aMlhsRTFwLVRxdWlaRmlxMFdscTlfN2s2VkFxVFJQWWJNX2pVUnJrVkJZeG1wY0paeVdfMmM1ZS11N0NOSndaZEN4cGZKcDN2OW1xQkxqNXV2UQ": {
+      "airline": "Pegasus",
+      "title": "Pegasus yıl bitmeden uçak biletlerinde indirim musluklarını açtı - Turizm Ajansı",
+      "first_seen": "2026-12-31"
+    },
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMEJRTFMtblh6Uk5KN0tVWkxvVkJ3T2U2OUg0bTdIVWJEeDkwLUNQRkdRYzlBQ1ZMMVNKclNjOUJ0b1g5VVRTSjM4RGNpTWtoaHJiMV9LNW1xUXJtaE04QzdXZDI3bnJkaFNhSXY0b1M2QVc3eEVjeXN2a0tpb1FEQmszUVFxZEc5NFpUemFzQQ": {
+      "airline": "Pegasus",
+      "title": "Pegasus, Özbekistan Uçuş Ağını üç Yeni Hatla Genişletiyor - AirlineHaber",
+      "first_seen": "2026-12-31"
+    },
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWVJndS1YVFdIVUlaOTlNSENrRkUzdk5KZHVCbDNsX2lZejgyR1dpR3JsRDVpb1ZaUDBITzF0b0s3d0pOTjF3RXZ3U2ktekl4OWplaHA0c3lJR2tOQU5sQUYtb3ctN0MtOHNja3ZnSzctOGFrX3hmclVnRXJvbE9pWVIxaGRxWXROMTU4RGY4RVF1d0tkTkhGT3gyVVNjOU9RU2c": {
+      "airline": "Pegasus",
+      "title": "Mobilfly ile Uçak Bileti Alma ve Pegasus Müşteri Hizmetleri Rehberi - Öncü Şehir Gazetesi",
+      "first_seen": "2026-12-31"
+    },
+    "https://news.google.com/rss/articles/CBMimAFBVV95cUxQS0tGVV90WmZmak5FbE5oRU5TQkxYM1RkVGZETjluZXpZbXVkSV83ckdNZzdBNE1tTnhKQnViTHhsbUM1dWRaekd6QnZUbnNRa1hjNldQb05ONkh2dlpXOU12TC1meXE3bHFUNUdYaC1vb055em1sLTd4NkFjWFF0SnM4T0JkZV9TcUptWU4wU3lhOTBUUDZKNdIBngFBVV95cUxOclJRZWxLLTJCWDV3NDM0Ym9rQTBtU2ZhZEVDUVI0R1Y1UDZIRjlsdEdFWWtFVUJFUWZ6UjlxQTd0cVZrV3VMSjRUWmdFcVMtQ3hfcVJpZk9wQzBDM0VVdm5QZy16UnFjaE1sYldHeHMyV1Nkdm5VQlI0N1R2TjhJN3ptMHp4UmFwR0pDT0dCTHpkenA5Z2xrUElZQy04QQ": {
+      "airline": "Pegasus",
+      "title": "Mobilfly ile Pegasus Bilet Değişikliği, İptal, İade ve Açığa Alma - KARAMAN",
+      "first_seen": "2026-12-31"
+    },
+    "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeVhGZzlBaU1UR1BQLUpDTGpybnpZSFlWdEZCOHhuVzBsbGlKd0UzWnhuT0RUVnNpLTNsOWVqR1dTUXgydkxPbk5HOS1XMVZoY3lWTm95SGVjUFRzSlgyNnQ3clRWY1Jxb21tODJwQnRWd2tlZFRmS2RLZldxOFdwYWgzRm1NaVVYN21JRW5Oak5lSzA": {
+      "airline": "AJet",
+      "title": "AJet'ten İtalya'ya uçacaklara müjde: Yüzde 20 indirim başladı! - Yeni Bakış Gazetesi İzmir",
+      "first_seen": "2026-12-31"
     }
   }
 }
